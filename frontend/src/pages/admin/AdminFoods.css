@@ -1,0 +1,135 @@
+
+.admin-foods {
+  padding: 35px;
+}
+
+.admin-foods-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.admin-foods-header h1 {
+  color: #173d32;
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.admin-foods-header p {
+  color: #888;
+  margin: 0;
+  font-size: 14px;
+}
+
+.add-food-btn {
+  background: #173d32;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.add-food-btn:hover {
+  background: #245b49;
+}
+
+.admin-foods-table-wrapper {
+  background: #fffdf7;
+  border: 1px solid #e9e5d9;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.admin-foods-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.admin-foods-table th,
+.admin-foods-table td {
+  padding: 17px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eeeae0;
+  font-size: 14px;
+}
+
+.admin-foods-table th {
+  color: #173d32;
+  background: #f5f2e8;
+}
+
+.food-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+.food-info img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.available,
+.unavailable {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.available {
+  background: #e4f3e8;
+  color: #287342;
+}
+
+.unavailable {
+  background: #fbe8e5;
+  color: #b63d32;
+}
+
+.food-actions {
+  white-space: nowrap;
+}
+
+.food-actions a,
+.food-actions button {
+  margin-right: 10px;
+  border: none;
+  background: transparent;
+  color: #245b49;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.food-actions button {
+  color: #c0392b;
+}
+
+.food-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-food-message {
+  padding: 30px;
+  color: #173d32;
+}
+
+@media (max-width: 600px) {
+  .admin-foods {
+    padding: 20px 12px;
+  }
+
+  .admin-foods-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

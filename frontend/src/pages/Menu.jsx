@@ -1,0 +1,65 @@
+import { useEffect, useState } from "react";
+import "./Menu.css";
+
+function Menu() {
+  const [foods, setFoods] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchFoods = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/foods");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Unable to fetch foods");
+        }
+
+        setFoods(data.foods);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFoods();
+  }, []);
+
+  if (loading) return <p className="menu-status">Loading menu...</p>;
+  if (error) return <p className="menu-status" role="alert">Couldn’t load the menu: {error}</p>;
+
+  return (
+    <main className="menu">
+      <header className="menu-header">
+        <h1>Our Menu</h1>
+        <p>Freshly prepared dishes, made with care.</p>
+      </header>
+
+      {foods.length === 0 ? (
+        <p className="menu-status">No food items available.</p>
+      ) : (
+        <div className="menu-grid">
+          {foods.map((food) => (
+            <article className="food-card" key={food._id}>
+              <div className="food-photo">
+                <img src={food.image} alt={food.name} loading="lazy" />
+              </div>
+              <div className="food-info">
+                <span className={`food-type ${/non/i.test(food.foodType) ? "nonveg" : ""}`}>
+                  {food.foodType}
+                </span>
+                <h2>{food.name}</h2>
+                <p>{food.description}</p>
+                <strong>₹{food.price}</strong>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}
+
+export default Menu;

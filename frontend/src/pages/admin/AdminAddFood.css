@@ -1,0 +1,108 @@
+
+.admin-add-food {
+  padding: 35px;
+}
+
+.add-food-heading h1 {
+  color: #173d32;
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+.add-food-heading p {
+  color: #888;
+  margin-bottom: 28px;
+}
+
+.add-food-form {
+  background: #fffdf7;
+  border: 1px solid #e9e5d9;
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 750px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  color: #173d32;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 12px 14px;
+  border: 1px solid #ddd9ce;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #245b49;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.availability-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #173d32;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.add-food-form button {
+  background: #173d32;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.add-food-form button:hover {
+  background: #245b49;
+}
+
+.add-food-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .admin-add-food {
+    padding: 20px 12px;
+  }
+
+  .add-food-form {
+    padding: 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
