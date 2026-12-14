@@ -1,0 +1,74 @@
+import "./CustomerAuth.css";
+
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useCustomerAuth } from "../../context/CustomerAuthContext";
+
+const CustomerLogin = () => {
+  const { login } = useCustomerAuth();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      await login(email, password);
+      navigate("/account/profile");
+    } catch (err) {
+      setError(err.message || "Login failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="customer-auth-page">
+      <div className="customer-auth-card">
+        <h1>Welcome Back</h1>
+        <p>Login to your Fire Kitchen account.</p>
+
+        {error && <p className="auth-error">{error}</p>}
+
+        <form onSubmit={handleSubmit}>
+          <label>Email Address</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            autoComplete="email"
+            required
+          />
+
+          <label>Password</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            required
+          />
+
+          <button type="submit" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
+
+        <p>
+          Don't have an account?{" "}
+          <Link to="/account/register">Create Account</Link>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default CustomerLogin;

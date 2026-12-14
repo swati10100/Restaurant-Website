@@ -9,21 +9,17 @@ import {
   deleteFood
 } from "../controllers/foodController.js";
 
+import adminMiddleware from "../middleware/adminMiddleware.js";
+
 const router = express.Router();
 
-// Get all foods
+// Public routes
 router.get("/", getAllFoods);
-
-// Get single food
 router.get("/:id", getFoodById);
 
-// Add food
-router.post("/", addFood);
-
-// Update food
-router.put("/:id", updateFood);
-
-// Delete food
-router.delete("/:id", deleteFood);
+// Protected admin routes
+router.post("/", adminMiddleware, addFood);
+router.put("/:id", adminMiddleware, updateFood);
+router.delete("/:id", adminMiddleware, deleteFood);
 
 export default router;
