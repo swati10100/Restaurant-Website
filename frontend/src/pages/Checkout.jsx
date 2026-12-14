@@ -6,7 +6,11 @@ import { useCustomerAuth } from "../context/CustomerAuthContext";
 import { customerApiRequest } from "../services/customerApi";
 import "./Checkout.css";
 
+import { Lottie } from "lottie-react";
+import orderSuccessAnimation from "../assets/animations/order-success.json";
+
 const Checkout = () => {
+
     const navigate = useNavigate();
 
     const { cartItems, cartTotal, clearCart } = useCart();
@@ -20,6 +24,7 @@ const Checkout = () => {
         pincode: ""
     });
 
+    const [orderSuccess, setOrderSuccess] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -62,7 +67,7 @@ const Checkout = () => {
             }
 
             clearCart();
-            navigate("/account/orders");
+            setOrderSuccess(true);
 
         } catch (error) {
             setError(error.message || "Something went wrong.");
@@ -70,6 +75,26 @@ const Checkout = () => {
             setLoading(false);
         }
     };
+
+    if (orderSuccess) {
+        return (
+            <main className="checkout-status">
+                <Lottie
+                    src={orderSuccessAnimation}
+                    autoplay
+                    loop={false}
+                    style={{ height: 220 }}
+                />
+
+                <h2>Order Placed Successfully!</h2>
+                <p>Thank you for choosing Fire Kitchen.</p>
+
+                <Link to="/account/orders">
+                    View My Orders
+                </Link>
+            </main>
+        );
+    }
 
     if (!customer) {
         return (
