@@ -9,6 +9,9 @@ function AdminFoods() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [deletingId, setDeletingId] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [editForm, setEditForm] = useState({});
+  const [savingId, setSavingId] = useState(null);
 
   const fetchFoods = async () => {
     try {
@@ -42,6 +45,7 @@ function AdminFoods() {
       const response = await apiRequest(`/api/foods/${id}`, {
         method: "DELETE"
       });
+
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -56,8 +60,77 @@ function AdminFoods() {
     }
   };
 
-  if (loading) return <p className="admin-food-message">Loading foods...</p>;
-  if (error) return <p className="admin-food-message">{error}</p>;
+  const startEditing = (food) => {
+    setEditingId(food._id);
+
+    setEditForm({
+      name: food.name,
+      description: food.description || "",
+      price: food.price,
+      category: food.category,
+      image: food.image,
+      foodType: food.foodType,
+      isAvailable: food.isAvailable
+    });
+  };
+
+  const cancelEditing = () => {
+    setEditingId(null);
+    setEditForm({});
+  };
+
+  const handleEditChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    setEditForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value
+    }));
+  };
+
+  const saveFood = async (id) => {
+    try {
+      setSavingId(id);
+
+      const response = await apiRequest(`/api/foods/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          ...editForm,
+          price: Number(editForm.price)
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to update food");
+      }
+
+      setFoods((prev) =>
+        prev.map((food) => food._id === id ? data.food : food)
+      );
+
+      setEditingId(null);
+      setEditForm({});
+
+      alert("Food updated successfully!");
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  if (loading) {
+    return <p className="admin-food-message">Loading foods...</p>;
+  }
+
+  if (error) {
+    return <p className="admin-food-message">{error}</p>;
+  }
 
   return (
     <div className="admin-foods">
@@ -94,31 +167,142 @@ function AdminFoods() {
               foods.map((food) => (
                 <tr key={food._id}>
                   <td className="food-info">
-                    <img src={food.image} alt={food.name} />
-                    <span>{food.name}</span>
+                    {editingId === food._id ? (
+                      <div className="food-edit-inputs">
+                        <input
+                          type="text"
+                          name="name"
+                          value={editForm.name}
+                          onChange={handleEditChange}
+                          placeholder="Food name"
+                          required
+                        />
+
+                        <input
+                          type="url"
+                          name="image"
+                          value={editForm.image}
+                          onChange={handleEditChange}
+                          placeholder="Image URL"
+                          required
+                        />
+
+                        <textarea
+                          name="description"
+                          value={editForm.description}
+                          onChange={handleEditChange}
+                          placeholder="Description"
+                        />
+                      </div>
+                    ) : (
+                      <>
+                        <img src={food.image} alt={food.name} />
+                        <span>{food.name}</span>
+                      </>
+                    )}
                   </td>
 
-                  <td>{food.category}</td>
-                  <td>₹{food.price}</td>
-                  <td>{food.foodType}</td>
+                  <td>
+                    {editingId === food._id ? (
+                      <input
+                        type="text"
+                        name="category"
+                        value={editForm.category}
+                        onChange={handleEditChange}
+                        required
+                      />
+                    ) : (
+                      food.category
+                    )}
+                  </td>
 
                   <td>
-                    <span className={food.isAvailable ? "available" : "unavailable"}>
-                      {food.isAvailable ? "Available" : "Unavailable"}
-                    </span>
+                    {editingId === food._id ? (
+                      <input
+                        type="number"
+                        name="price"
+                        min="0"
+                        step="0.01"
+                        value={editForm.price}
+                        onChange={handleEditChange}
+                        required
+                      />
+                    ) : (
+                      `₹${food.price}`
+                    )}
+                  </td>
+
+                  <td>
+                    {editingId === food._id ? (
+                      <select
+                        name="foodType"
+                        value={editForm.foodType}
+                        onChange={handleEditChange}
+                      >
+                        <option value="Veg">Veg</option>
+                        <option value="Non-Veg">Non-Veg</option>
+                      </select>
+                    ) : (
+                      food.foodType
+                    )}
+                  </td>
+
+                  <td>
+                    {editingId === food._id ? (
+                      <label className="availability-check">
+                        <input
+                          type="checkbox"
+                          name="isAvailable"
+                          checked={editForm.isAvailable}
+                          onChange={handleEditChange}
+                        />
+                        Available
+                      </label>
+                    ) : (
+                      <span
+                        className={
+                          food.isAvailable ? "available" : "unavailable"
+                        }
+                      >
+                        {food.isAvailable ? "Available" : "Unavailable"}
+                      </span>
+                    )}
                   </td>
 
                   <td className="food-actions">
-                    <Link to={`/admin/edit-food/${food._id}`}>
-                      Edit
-                    </Link>
+                    {editingId === food._id ? (
+                      <>
+                        <button
+                          onClick={() => saveFood(food._id)}
+                          disabled={savingId === food._id}
+                        >
+                          {savingId === food._id ? "Saving..." : "Save"}
+                        </button>
 
-                    <button
-                      onClick={() => deleteFood(food._id)}
-                      disabled={deletingId === food._id}
-                    >
-                      {deletingId === food._id ? "Deleting..." : "Delete"}
-                    </button>
+                        <button
+                          onClick={cancelEditing}
+                          disabled={savingId === food._id}
+                        >
+                          Cancel
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          onClick={() => startEditing(food)}
+                          disabled={editingId !== null || deletingId !== null}
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          onClick={() => deleteFood(food._id)}
+                          disabled={deletingId === food._id || editingId !== null}
+                        >
+                          {deletingId === food._id ? "Deleting..." : "Delete"}
+                        </button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))
