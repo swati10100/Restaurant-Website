@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./AdminFoods.css";
+import { apiRequest } from "../../services/api";
 
 function AdminFoods() {
   const [foods, setFoods] = useState([]);
@@ -11,7 +12,7 @@ function AdminFoods() {
 
   const fetchFoods = async () => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/foods`);
+      const response = await apiRequest("/api/foods");
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -38,11 +39,9 @@ function AdminFoods() {
     try {
       setDeletingId(id);
 
-      const response = await fetch(
-       `${import.meta.env.VITE_API_URL}/api/foods/${id}`,
-        { method: "DELETE" }
-      );
-
+      const response = await apiRequest(`/api/foods/${id}`, {
+        method: "DELETE"
+      });
       const data = await response.json();
 
       if (!response.ok || !data.success) {
