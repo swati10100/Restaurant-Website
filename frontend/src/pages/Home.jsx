@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import "./Home.css";
 import heroFood from "../assets/hero-food.png";
 import Slider from "../components/Slider";
+import Reveal from "../components/Reveal";
 
 const Home = () => {
   return (
@@ -19,15 +20,17 @@ const Home = () => {
       </section>
 
       <section className="story">
-        <img src={heroFood} alt="Fresh healthy food bowl" />
-        <div>
+        <Reveal>
+          <img src={heroFood} alt="Fresh healthy food bowl" />
+        </Reveal>
+        <Reveal delay={150}>
           <h2>Made fresh, served with love</h2>
           <p>
             Discover the goodness of fresh ingredients and delicious meals,
             thoughtfully prepared to make every bite special.
           </p>
           <Link to="/about">Know more about us</Link>
-        </div>
+        </Reveal>
       </section>
     </main>
   );

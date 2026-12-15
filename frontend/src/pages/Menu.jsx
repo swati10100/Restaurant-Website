@@ -1,11 +1,12 @@
-
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import Loader from "../components/Loader";
+import Reveal from "../components/Reveal";
 import "./Menu.css";
 
-function Menu() {
-  const navigate = useNavigate();
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
+function Menu() {
   const [foods, setFoods] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -13,17 +14,14 @@ function Menu() {
   useEffect(() => {
     const fetchFoods = async () => {
       try {
-        const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/foods`
-        );
-
+        const response = await fetch(`${API_URL}/api/foods`);
         const data = await response.json();
 
         if (!response.ok || !data.success) {
           throw new Error(data.message || "Unable to fetch foods");
         }
 
-        setFoods(data.foods || []);
+        setFoods(data.foods);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -34,66 +32,36 @@ function Menu() {
     fetchFoods();
   }, []);
 
-  if (loading) return <p className="menu-status">Loading menu...</p>;
-
-  if (error) {
-    return (
-      <p className="menu-status" role="alert">
-        Couldn’t load the menu: {error}
-      </p>
-    );
-  }
+  if (loading) return <Loader text="Loading menu..." />;
+  if (error) return <p className="menu-status" role="alert">Couldn’t load the menu: {error}</p>;
 
   return (
     <main className="menu">
-      <header className="menu-header">
+      <Reveal as="header" className="menu-header">
         <h1>Our Menu</h1>
         <p>Freshly prepared dishes, made with care.</p>
-      </header>
+      </Reveal>
 
       {foods.length === 0 ? (
         <p className="menu-status">No food items available.</p>
       ) : (
         <div className="menu-grid">
-          {foods.map((food) => (
-            <article
-              className="food-card"
-              key={food._id}
-              onClick={() => navigate(`/food/${food._id}`)}
-              role="link"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  navigate(`/food/${food._id}`);
-                }
-              }}
-            >
+          {foods.map((food, i) => (
+            <Reveal key={food._id} delay={(i % 4) * 80}>
+            <Link to={`/food/${food._id}`} className="food-card">
               <div className="food-photo">
-                <img
-                  src={food.image}
-                  alt={food.name}
-                  loading="lazy"
-                />
+                <img src={food.image} alt={food.name} loading="lazy" />
               </div>
-
               <div className="food-info">
-                <span
-                  className={`food-type ${
-                    /non/i.test(food.foodType) ? "nonveg" : ""
-                  }`}
-                >
+                <span className={`food-type ${/non/i.test(food.foodType) ? "nonveg" : ""}`}>
                   {food.foodType}
                 </span>
-
                 <h2>{food.name}</h2>
                 <p>{food.description}</p>
                 <strong>₹{food.price}</strong>
-
-                <span className="food-view-link">
-                  View Details →
-                </span>
               </div>
-            </article>
+            </Link>
+            </Reveal>
           ))}
         </div>
       )}

@@ -7,7 +7,7 @@ import {
   placeOrder
 } from "../controllers/customerOrderController.js";
 
-import customerMiddleware from "../middleware/customerMIddleware.js";
+import customerMiddleware from "../middleware/customerMiddleware.js";
 
 const router = express.Router();
 

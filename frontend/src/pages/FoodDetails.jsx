@@ -1,8 +1,11 @@
-
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import Loader from "../components/Loader";
+import Reveal from "../components/Reveal";
 import "./FoodDetails.css";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const FoodDetails = () => {
   const { id } = useParams();
@@ -24,10 +27,7 @@ const FoodDetails = () => {
         setQuantity(1);
         setAdded(false);
 
-        const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/foods/${id}`
-        );
-
+        const response = await fetch(`${API_URL}/api/foods/${id}`);
         const data = await response.json();
 
         if (!response.ok || !data.success) {
@@ -52,9 +52,7 @@ const FoodDetails = () => {
     setAdded(true);
   };
 
-  if (loading) {
-    return <p className="food-details-status">Loading food details...</p>;
-  }
+  if (loading) return <Loader text="Loading food details..." />;
 
   if (error || !food) {
     return (
@@ -65,32 +63,29 @@ const FoodDetails = () => {
     );
   }
 
+  const total = food.price * quantity;
+
   return (
     <main className="food-details-page">
       <div className="food-details-container">
-        <div className="food-details-image">
+        <Reveal className="food-details-image">
           <img src={food.image} alt={food.name} />
-        </div>
+        </Reveal>
 
-        <div className="food-details-info">
-          <span
-            className={`food-type ${/non/i.test(food.foodType) ? "nonveg" : ""
-              }`}
-          >
+        <Reveal className="food-details-info" delay={150}>
+          <span className={`food-details-type ${/non/i.test(food.foodType) ? "nonveg" : ""}`}>
             {food.foodType}
           </span>
 
-          <p className="food-details-label">FIRE KITCHEN SPECIAL</p>
+          <p className="food-details-label">Fire Kitchen special</p>
 
           <h1>{food.name}</h1>
 
-          <p className="food-details-description">
-            {food.description}
-          </p>
+          <p className="food-details-description">{food.description}</p>
 
-          <h2 className="food-details-price">₹{food.price}</h2>
+          <p className="food-details-price">₹{food.price}</p>
 
-          <p className="food-details-availability">
+          <p className={`food-details-availability ${food.isAvailable ? "" : "off"}`}>
             {food.isAvailable ? "Available to order" : "Currently unavailable"}
           </p>
 
@@ -109,7 +104,7 @@ const FoodDetails = () => {
                     −
                   </button>
 
-                  <strong>{quantity}</strong>
+                  <strong aria-live="polite">{quantity}</strong>
 
                   <button
                     type="button"
@@ -121,44 +116,35 @@ const FoodDetails = () => {
                 </div>
               </div>
 
-              <button
-                type="button"
-                className="food-add-cart-btn"
-                onClick={handleAddToCart}
-              >
-                {added ? "Add More to Cart" : "Add to Cart"} — ₹
-                {food.price * quantity}
-              </button>
+              <div className="food-actions">
+                <button type="button" className="food-add-cart-btn" onClick={handleAddToCart}>
+                  {added ? "Add More to Cart" : "Add to Cart"} — ₹{total}
+                </button>
 
-
-              <button
-                type="button"
-                className="food-order-now-btn"
-                onClick={() => {
-                  addToCart(food, quantity);
-                  navigate("/checkout");
-                }}
-              >
-                Order Now — ₹{food.price * quantity}
-              </button>
-
-
-              {added && (
                 <button
                   type="button"
-                  className="food-view-cart-btn"
-                  onClick={() => navigate("/cart")}
+                  className="food-order-now-btn"
+                  onClick={() => {
+                    addToCart(food, quantity);
+                    navigate("/checkout");
+                  }}
                 >
-                  View Cart
+                  Order Now — ₹{total}
                 </button>
-              )}
+
+                {added && (
+                  <button type="button" className="food-view-cart-btn" onClick={() => navigate("/cart")}>
+                    View Cart
+                  </button>
+                )}
+              </div>
             </>
           )}
 
           <Link to="/menu" className="food-back-link">
             ← Back to Menu
           </Link>
-        </div>
+        </Reveal>
       </div>
     </main>
   );

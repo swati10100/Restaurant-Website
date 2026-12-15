@@ -1,6 +1,6 @@
-
 import "./App.css";
 
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
@@ -9,25 +9,26 @@ import { CartProvider } from "./context/CartContext";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import CustomerProtectedRoute from "./components/CustomerProtectedRoute";
-
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import AdminFoods from "./pages/admin/AdminFoods";
-import AdminAddFood from "./pages/admin/AdminAddFood";
-import AdminLogin from "./pages/admin/AdminLogin";
-
-import CustomerLogin from "./pages/customer/CustomerLogin";
-import CustomerRegister from "./pages/customer/CustomerRegister";
-import CustomerProfile from "./pages/customer/CustomerProfile";
-import MyOrders from "./pages/customer/MyOrders";
-import AdminOrders from "./pages/admin/AdminOrders";
-
-import Cart from "./pages/Cart";
-import Checkout from "./pages/Checkout";
-
-import FoodDetails from "./pages/FoodDetails";
-import Home from "./pages/Home";
-import Menu from "./pages/Menu";
 import Navbar from "./components/Navbar";
+import Loader from "./components/Loader";
+
+// Pages load only when opened, and the spinner shows meanwhile
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const AdminFoods = lazy(() => import("./pages/admin/AdminFoods"));
+const AdminAddFood = lazy(() => import("./pages/admin/AdminAddFood"));
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+const AdminOrders = lazy(() => import("./pages/admin/AdminOrders"));
+
+const CustomerLogin = lazy(() => import("./pages/customer/CustomerLogin"));
+const CustomerRegister = lazy(() => import("./pages/customer/CustomerRegister"));
+const CustomerProfile = lazy(() => import("./pages/customer/CustomerProfile"));
+const MyOrders = lazy(() => import("./pages/customer/MyOrders"));
+
+const Cart = lazy(() => import("./pages/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const FoodDetails = lazy(() => import("./pages/FoodDetails"));
+const Home = lazy(() => import("./pages/Home"));
+const Menu = lazy(() => import("./pages/Menu"));
 
 function App() {
   return (
@@ -37,35 +38,37 @@ function App() {
           <CartProvider>
             <Navbar />
 
-            <Routes>
-              {/* Public Pages */}
-              <Route path="/" element={<Home />} />
-              <Route path="/menu" element={<Menu />} />
-              <Route path="/food/:id" element={<FoodDetails />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/checkout" element={<Checkout />} />
+            <Suspense fallback={<Loader />}>
+              <Routes>
+                {/* Public Pages */}
+                <Route path="/" element={<Home />} />
+                <Route path="/menu" element={<Menu />} />
+                <Route path="/food/:id" element={<FoodDetails />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/checkout" element={<Checkout />} />
 
-              {/* Customer Authentication */}
-              <Route path="/account/login" element={<CustomerLogin />} />
-              <Route path="/account/register" element={<CustomerRegister />} />
+                {/* Customer Authentication */}
+                <Route path="/account/login" element={<CustomerLogin />} />
+                <Route path="/account/register" element={<CustomerRegister />} />
 
-              {/* Protected Customer Pages */}
-              <Route element={<CustomerProtectedRoute />}>
-                <Route path="/account/profile" element={<CustomerProfile />} />
-                <Route path="/account/orders" element={<MyOrders />} />
-              </Route>
+                {/* Protected Customer Pages */}
+                <Route element={<CustomerProtectedRoute />}>
+                  <Route path="/account/profile" element={<CustomerProfile />} />
+                  <Route path="/account/orders" element={<MyOrders />} />
+                </Route>
 
-              {/* Admin Login */}
-              <Route path="/admin/login" element={<AdminLogin />} />
+                {/* Admin Login */}
+                <Route path="/admin/login" element={<AdminLogin />} />
 
-              {/* Protected Admin Pages */}
-              <Route element={<ProtectedRoute />}>
-                <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                <Route path="/admin/foods" element={<AdminFoods />} />
-                <Route path="/admin/add-food" element={<AdminAddFood />} />
-                <Route path="/admin/orders" element={<AdminOrders />} />
-              </Route>
-            </Routes>
+                {/* Protected Admin Pages */}
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                  <Route path="/admin/foods" element={<AdminFoods />} />
+                  <Route path="/admin/add-food" element={<AdminAddFood />} />
+                  <Route path="/admin/orders" element={<AdminOrders />} />
+                </Route>
+              </Routes>
+            </Suspense>
           </CartProvider>
         </CustomerAuthProvider>
       </AuthProvider>
