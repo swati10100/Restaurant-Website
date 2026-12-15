@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AdminAddFood.css";
+import { apiRequest } from "../../services/api";
 
 function AdminAddFood() {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ function AdminAddFood() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/foods`,{
+      const response = await apiRequest("/api/foods", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -43,7 +44,6 @@ function AdminAddFood() {
           price: Number(formData.price)
         })
       });
-
       const data = await response.json();
 
       if (!response.ok || !data.success) {
