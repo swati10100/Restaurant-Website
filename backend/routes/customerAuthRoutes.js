@@ -10,7 +10,7 @@ import {
   logoutAll
 } from "../controllers/customerAuthController.js";
 
-import customerMiddleware from "../middleware/customerMIddleware.js";
+import customerMiddleware from "../middleware/customerMiddleware.js";
 
 const router = express.Router();
 
