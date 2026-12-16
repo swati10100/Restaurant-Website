@@ -29,6 +29,8 @@ const Checkout = lazy(() => import("./pages/Checkout"));
 const FoodDetails = lazy(() => import("./pages/FoodDetails"));
 const Home = lazy(() => import("./pages/Home"));
 const Menu = lazy(() => import("./pages/Menu"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 function App() {
   return (
@@ -43,6 +45,8 @@ function App() {
                 {/* Public Pages */}
                 <Route path="/" element={<Home />} />
                 <Route path="/menu" element={<Menu />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
                 <Route path="/food/:id" element={<FoodDetails />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
