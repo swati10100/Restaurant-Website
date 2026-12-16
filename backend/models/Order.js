@@ -91,8 +91,7 @@ const orderSchema = new mongoose.Schema(
       type: String,
       enum: [
         "Placed",
-        "Confirmed",
-        "Preparing",
+        "Shipped",
         "Out for Delivery",
         "Delivered",
         "Cancelled"

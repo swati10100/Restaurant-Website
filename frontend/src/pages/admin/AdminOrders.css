@@ -307,3 +307,234 @@
     height: 52px;
   }
 }
+
+
+
+/* ================================
+   ADMIN ORDER ACTIONS
+================================ */
+
+.order-admin-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0e9;
+}
+
+.order-status-control {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 260px;
+  max-width: 100%;
+}
+
+.order-status-control label {
+  color: #56685d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-status-control select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce5dc;
+  border-radius: 9px;
+  background: #f8faf6;
+  color: #14291f;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-status-control select:focus {
+  border-color: #eaa93b;
+  box-shadow: 0 0 0 3px rgba(234, 169, 59, 0.15);
+}
+
+.order-status-control select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Cancel Order Button */
+
+.cancel-order-btn {
+  padding: 12px 20px;
+  border: 1px solid #e6b8b8;
+  border-radius: 9px;
+  background: #fff7f7;
+  color: #bd3636;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cancel-order-btn:hover:not(:disabled) {
+  background: #bd3636;
+  border-color: #bd3636;
+  color: white;
+  box-shadow: 0 5px 15px rgba(189, 54, 54, 0.16);
+  transform: translateY(-2px);
+}
+
+.cancel-order-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* API Action Error */
+
+.orders-action-error {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #f0caca;
+  border-radius: 10px;
+  background: #fff2f2;
+  color: #bd3636;
+  font-size: 13px;
+}
+
+/* ================================
+   CANCEL CONFIRMATION MODAL
+================================ */
+
+.cancel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 25, 18, 0.65);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: cancelOverlayIn 0.2s ease;
+}
+
+.cancel-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  background: #fdfefb;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+  animation: cancelModalIn 0.25s ease;
+}
+
+.cancel-modal h2 {
+  margin: 0 0 12px;
+  color: #14291f;
+  font-family: "Fraunces", serif;
+  font-size: 25px;
+}
+
+.cancel-modal > p {
+  margin: 0;
+  color: #66766b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cancel-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.cancel-modal-actions button {
+  padding: 12px 17px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-modal-back {
+  border: 1px solid #dce5dc;
+  background: white;
+  color: #14291f;
+}
+
+.cancel-modal-back:hover:not(:disabled) {
+  background: #f0f4ed;
+}
+
+.cancel-modal-confirm {
+  border: 1px solid #bd3636;
+  background: #bd3636;
+  color: white;
+}
+
+.cancel-modal-confirm:hover:not(:disabled) {
+  background: #a92c2c;
+  box-shadow: 0 5px 15px rgba(189, 54, 54, 0.2);
+}
+
+.cancel-modal-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Animations */
+
+@keyframes cancelOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cancelModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .order-admin-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .order-status-control {
+    width: 100%;
+  }
+
+  .cancel-order-btn {
+    width: 100%;
+  }
+
+  .cancel-modal {
+    padding: 23px 19px;
+  }
+
+  .cancel-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-modal-actions button {
+    width: 100%;
+  }
+}
