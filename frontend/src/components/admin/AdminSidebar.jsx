@@ -7,7 +7,7 @@ function AdminSidebar() {
     <aside className="admin-sidebar">
       <div className="admin-sidebar-logo">
         <span>✦</span>
-        <h2> NOURISH <span>& NEST</span></h2>
+        <h2> fire <span>& Kitchen</span></h2>
       </div>
 
       <p className="sidebar-label">MAIN MENU</p>
