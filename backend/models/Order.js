@@ -97,6 +97,13 @@ const orderSchema = new mongoose.Schema(
         "Cancelled"
       ],
       default: "Placed"
+    },
+
+    deliveryAgent: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "DeliveryAgent",
+      default: null,
+      index: true
     }
   },
   { timestamps: true }

@@ -1,6 +1,5 @@
-
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useCustomerAuth } from "../context/CustomerAuthContext";
 import "./Navbar.css";
 
@@ -14,8 +13,33 @@ const links = [
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
 
+  const { pathname } = useLocation();
   const { customer, logout } = useCustomerAuth();
+
+  // Transparent over the hero on the Home page only
+  const overHero = pathname === "/";
+  const isDeliveryPage = pathname.startsWith("/delivery");
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      if (y > lastY.current + 6 && y > 240) setHidden(true); // scrolling down
+      else if (y < lastY.current - 6) setHidden(false); // scrolling up
+      lastY.current = y;
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  // Delivery pages have their own layout, so no navbar there
+  if (isDeliveryPage) return null;
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -28,9 +52,13 @@ function Navbar() {
   };
 
   const firstLetter = customer?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
+  const solid = scrolled || menuOpen || accountOpen;
+  const hide = hidden && !menuOpen && !accountOpen;
 
   return (
-    <nav className="navbar">
+    <nav
+      className={`navbar ${overHero ? "navbar--hero" : ""} ${solid ? "is-solid" : ""} ${hide ? "is-hidden" : ""}`}
+    >
       <div className="nav-container">
         <Link to="/" className="nav-logo" onClick={closeMenu}>
           fire <span>&amp;</span> Kitchen
@@ -38,24 +66,14 @@ function Navbar() {
 
         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
           {links.map(([to, label]) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/"}
-              onClick={closeMenu}
-            >
+            <NavLink key={to} to={to} end={to === "/"} onClick={closeMenu}>
               {label}
             </NavLink>
           ))}
         </div>
 
         <div className="nav-actions">
-          <Link
-            to="/cart"
-            className="cart-link"
-            onClick={closeMenu}
-            aria-label="Cart"
-          >
+          <Link to="/cart" className="cart-link" onClick={closeMenu} aria-label="Cart">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" strokeWidth="1.8"
               strokeLinecap="round" strokeLinejoin="round">
@@ -63,6 +81,7 @@ function Navbar() {
               <path d="M9 9V7a3 3 0 0 1 6 0v2" />
             </svg>
           </Link>
+
           {customer && (
             <Link
               to="/account/orders"
@@ -71,16 +90,9 @@ function Navbar() {
               aria-label="My Orders"
               title="My Orders"
             >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.8"
+                strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 3h12v18H6z" />
                 <path d="M9 8h6M9 12h6M9 16h4" />
               </svg>
@@ -113,18 +125,12 @@ function Navbar() {
                     My Orders
                   </Link>
 
-                  <button onClick={handleLogout}>
-                    Logout
-                  </button>
+                  <button onClick={handleLogout}>Logout</button>
                 </div>
               )}
             </div>
           ) : (
-            <Link
-              to="/account/login"
-              className="login-btn"
-              onClick={closeMenu}
-            >
+            <Link to="/account/login" className="login-btn" onClick={closeMenu}>
               Account
             </Link>
           )}

@@ -28,6 +28,9 @@ function AdminSidebar() {
         <NavLink to="/admin/orders" className="sidebar-link">
           <span>▤</span> Manage Orders
         </NavLink>
+        <NavLink to="/admin/delivery-agents" className="sidebar-link">
+          <span>🚚</span> Delivery Agents
+        </NavLink>
 
         <NavLink to="/admin/users" className="sidebar-link">
           <span>♙</span> Manage Users

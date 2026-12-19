@@ -1,0 +1,71 @@
+.dd-page { min-height: 100svh; background: #eef2ea; }
+
+.dd-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: clamp(20px, 4vw, 40px) var(--space) clamp(44px, 7vw, 72px); background: var(--green); color: #fff; }
+.dd-top > div:first-child { max-width: 1100px; min-width: 0; }
+.dd-eyebrow { margin: 0 0 4px; color: var(--saffron); font-size: var(--text-sm); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.dd-top h1 { margin: 0; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); line-height: 1.1; overflow-wrap: anywhere; }
+.dd-top-actions { display: flex; gap: 8px; }
+.dd-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid rgba(255, 255, 255, .45); border-radius: 99px; background: none; color: #fff; font: 700 var(--text-sm) var(--font-body); cursor: pointer; transition: .25s; }
+.dd-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+.dd-ghost:disabled { opacity: .7; cursor: progress; }
+.dd-ghost .spinner { width: 16px; height: 16px; border-width: 2px; border-color: rgba(255, 255, 255, .3); border-top-color: var(--saffron); }
+
+.dd-body { max-width: 1100px; margin: calc(-1 * clamp(28px, 5vw, 48px)) auto 0; padding: 0 var(--space) clamp(32px, 6vw, 64px); }
+
+.dd-alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 12px 16px; border-radius: 12px; background: #f8e3df; color: #8f2c1f; font-size: var(--text-sm); font-weight: 500; }
+.dd-alert button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: #8f2c1f; color: #fff; font: 700 var(--text-sm) var(--font-body); cursor: pointer; }
+
+.dd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); margin-bottom: 18px; }
+.dd-stat { display: grid; gap: 2px; padding: clamp(12px, 2.4vw, 20px); border-radius: 16px; background: #fff; box-shadow: 0 16px 36px -26px rgba(20, 41, 31, .55); }
+.dd-stat strong { font: 600 clamp(1.3rem, 1rem + 1.4vw, 2rem) var(--font-head); overflow-wrap: anywhere; }
+.dd-stat span { color: var(--muted); font-size: var(--text-sm); }
+
+.dd-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 18px; padding: 4px; border-radius: 99px; background: #dde5d8; }
+.dd-tabs button { min-height: 46px; border: 0; border-radius: 99px; background: none; color: var(--muted); font: 700 var(--text-sm) var(--font-body); cursor: pointer; transition: .25s; }
+.dd-tabs button.on { background: var(--green); color: #fff; box-shadow: 0 8px 18px -10px rgba(20, 41, 31, .7); }
+
+.dd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(12px, 2vw, 20px); }
+.dd-list > .reveal { display: flex; }
+.dd-card { flex: 1; min-width: 0; padding: clamp(16px, 2.6vw, 24px); border-radius: 18px; background: #fff; box-shadow: 0 16px 36px -26px rgba(20, 41, 31, .55); }
+.dd-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.dd-card-head h3 { margin: 0; }
+.dd-badge { padding: 4px 12px; border-radius: 99px; background: #e6ebe2; color: var(--muted); font-size: var(--text-sm); font-weight: 700; }
+.dd-badge[data-status="Out for Delivery"] { background: #fcf0d6; color: #8a5a12; }
+.dd-badge[data-status="Delivered"] { background: #e3f2e7; color: #1c6b32; }
+
+.dd-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
+.dd-rows > div { min-width: 0; }
+.dd-rows .dd-wide { grid-column: 1 / -1; }
+.dd-rows dt { color: var(--muted); font-size: var(--text-sm); }
+.dd-rows dd { margin: 0; overflow-wrap: anywhere; font-size: var(--text-base); font-weight: 500; }
+.dd-amount { font-family: var(--font-head); font-size: var(--text-lg) !important; font-weight: 600 !important; }
+
+.dd-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 16px; }
+.dd-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border: 1.5px solid #dce3d9; border-radius: 12px; color: var(--green); font-size: var(--text-sm); font-weight: 700; text-decoration: none; transition: .2s; }
+.dd-links a:hover { background: #eef2ea; }
+
+.dd-deliver { width: 100%; min-height: 52px; margin-top: 12px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--saffron); color: var(--green); font: 700 var(--text-base) var(--font-body); cursor: pointer; transition: .25s; }
+.dd-deliver:hover:not(:disabled) { background: #f3bd58; transform: translateY(-2px); }
+.dd-deliver:disabled { opacity: .7; cursor: progress; }
+.dd-hint { margin: 12px 0 0; color: var(--muted); font-size: var(--text-sm); }
+
+.dd-empty { padding: clamp(32px, 7vw, 64px) var(--space); border-radius: 18px; background: #fff; text-align: center; }
+.dd-empty h2 { margin: 0 0 6px; font-size: var(--h3); }
+.dd-empty p { margin: 0; color: var(--muted); }
+
+.dd-overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: var(--space); background: rgba(8, 18, 13, .6); backdrop-filter: blur(3px); animation: ddFade .2s ease; }
+.dd-modal { width: min(420px, 100%); padding: clamp(20px, 4vw, 28px); border-radius: 20px; background: #fff; animation: ddPop .25s ease; }
+.dd-modal h2 { margin: 0 0 8px; font-size: var(--h3); }
+.dd-modal p { margin: 0 0 20px; color: var(--muted); }
+.dd-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dd-modal-actions .dd-deliver { margin-top: 0; }
+.dd-back { min-height: 52px; border: 1.5px solid #dce3d9; border-radius: 12px; background: #fff; color: var(--green); font: 700 var(--text-base) var(--font-body); cursor: pointer; }
+@keyframes ddFade { from { opacity: 0; } }
+@keyframes ddPop { from { opacity: 0; transform: scale(.94); } }
+
+@media (max-width: 480px) {
+  .dd-rows { grid-template-columns: 1fr; }
+  .dd-top-actions { width: 100%; }
+  .dd-top-actions .dd-ghost { flex: 1; }
+  .dd-modal-actions { grid-template-columns: 1fr; }
+}

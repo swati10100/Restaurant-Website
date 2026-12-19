@@ -48,6 +48,12 @@ export const login = async (req, res) => {
 
     const isMatch = await bcrypt.compare(password, admin.password);
 
+    console.log("ADMIN LOGIN DEBUG:", {
+      email: admin.email,
+      active: admin.isActive,
+      passwordMatch: isMatch
+    });
+
     if (!isMatch) {
       return res.status(401).json({
         success: false,
