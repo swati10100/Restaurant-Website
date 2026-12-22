@@ -1,6 +1,6 @@
 import Order from '../models/Order.js';
 import bcrypt from "bcryptjs";
-import DeliveryAgent from "../models/deliveryAgent.js";
+import DeliveryAgent from "../models/DeliveryAgent.js";
 
 // Create Delivery Agent
 export const createDeliveryAgent = async (req, res) => {
