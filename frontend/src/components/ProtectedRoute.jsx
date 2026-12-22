@@ -1,11 +1,13 @@
+
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Loader from "./Loader";
 
 const ProtectedRoute = () => {
   const { admin, loading } = useAuth();
 
   if (loading) {
-    return <p>Checking authentication...</p>;
+    return <Loader text="Authenticating Admin..." />;
   }
 
   if (!admin) {

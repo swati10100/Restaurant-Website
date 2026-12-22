@@ -5,7 +5,7 @@ export const restaurant = {
   address: "123 Main Road, Lucknow, Uttar Pradesh",
   phone: "+91 98765 43210",
   phoneLink: "+919876543210", // digits only, with country code
-  email: "hello@firekitchen.com",
+  email: "SandeepKumar839@gmail.com",
   hours: [
     ["Monday – Friday", "11:00 AM – 11:00 PM"],
     ["Saturday – Sunday", "10:00 AM – 12:00 AM"],

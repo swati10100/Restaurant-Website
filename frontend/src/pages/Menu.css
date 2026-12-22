@@ -1,27 +1,414 @@
-.menu { width: 100%; max-width: 1200px; margin: 0 auto; padding: clamp(32px, 6vw, 56px) var(--space) clamp(48px, 8vw, 80px); }
-.menu-header { margin-bottom: clamp(24px, 5vw, 44px); text-align: center; }
-.menu-header h1 { margin: 0; font-size: var(--h1); line-height: 1.05; letter-spacing: -.02em; }
-.menu-header p { margin: 10px 0 0; color: var(--muted); font-size: var(--text-lg); }
-.menu-status { padding: 80px var(--space); text-align: center; color: var(--muted); }
+/* ===== Base Container (Mobile → 4K / Smart Board) ===== */
+.menu {
+  --fk-forest: #14291f;
+  --fk-forest-soft: #1e3b2d;
+  --fk-cream: #f6f8f2;
+  --fk-gold: #eaa93b;
+  --fk-gold-soft: rgba(234, 169, 59, 0.22);
+  --fk-muted: #526158;
+  --fk-surface: #ffffff;
+  --fk-border: rgba(20, 41, 31, 0.08);
 
-/* Grid: phone 2 columns, tablet 3, laptop 4 */
-.menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.5vw, 28px); }
-@media (min-width: 800px) { .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1150px) { .menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  width: 100%;
+  max-width: min(100%, 1680px);
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 88px) clamp(14px, 3.5vw, 64px) clamp(56px, 7vw, 120px);
+  color: var(--fk-forest);
+  box-sizing: border-box;
+}
 
-/* Each card sits inside a Reveal wrapper and is a link to the details page */
-.menu-grid > .reveal { display: flex; }
-.menu-grid > .reveal > .food-card { flex: 1; }
+/* ===== Header ===== */
+.menu-header {
+  max-width: 760px;
+  margin: 0 auto clamp(28px, 4.5vw, 64px);
+  text-align: center;
+}
 
-.food-card { display: flex; flex-direction: column; overflow: hidden; border-radius: clamp(14px, 2vw, 20px); background: #fff; color: inherit; text-decoration: none; cursor: pointer; box-shadow: 0 16px 40px -28px rgba(20, 41, 31, .5); transition: transform .3s, box-shadow .3s; }
-.food-card:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -24px rgba(20, 41, 31, .5); }
-.food-photo { aspect-ratio: 1; overflow: hidden; background: #e6ebe2; }
-.food-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.food-card:hover img { transform: scale(1.06); }
-.food-info { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(10px, 2vw, 20px); overflow-wrap: anywhere; }
-.food-type { display: flex; align-items: center; gap: 7px; font-size: var(--text-sm); text-transform: capitalize; color: var(--muted); }
-.food-type::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #23863f; outline: 1.5px solid #23863f; outline-offset: 2px; }
-.food-type.nonveg::before { background: #b33a2b; outline-color: #b33a2b; }
-.food-info h2 { margin: 8px 0 4px; font-size: var(--h3); line-height: 1.25; }
-.food-info p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 12px; color: var(--muted); font-size: var(--text-sm); line-height: 1.5; }
-.food-info strong { margin-top: auto; font-size: var(--text-lg); }
+.menu-eyebrow {
+  display: inline-block;
+  margin-bottom: clamp(8px, 1vw, 14px);
+  font-size: clamp(0.72rem, 0.9vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fk-gold);
+}
+
+.menu-header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.1rem, 4.2vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--fk-forest);
+}
+
+.menu-header p {
+  margin: clamp(10px, 1.2vw, 16px) 0 0;
+  color: var(--fk-muted);
+  font-size: clamp(0.95rem, 1.3vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.menu-divider {
+  display: block;
+  width: clamp(56px, 6vw, 96px);
+  height: 2.5px;
+  margin: clamp(16px, 2vw, 26px) auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--fk-gold), transparent);
+}
+
+.menu-status {
+  padding: clamp(64px, 8vw, 120px) clamp(16px, 3vw, 40px);
+  text-align: center;
+  color: var(--fk-muted);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+}
+
+/* ===== Responsive Grid: Small Mobile → Tablet → Laptop → Smart Board ===== */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(14px, 2vw, 32px);
+}
+
+@media (min-width: 420px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 820px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .menu-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1920px) {
+  .menu {
+    max-width: 2200px;
+  }
+  .menu-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 36px;
+  }
+}
+
+/* Keep equal height inside Reveal wrapper */
+.menu-grid > .reveal {
+  display: flex;
+}
+
+.menu-grid > .reveal > .food-card {
+  flex: 1;
+}
+
+/* ===== Food Card ===== */
+.food-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 24px);
+  background: var(--fk-surface);
+  border: 1px solid var(--fk-border);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 12px 32px -22px rgba(20, 41, 31, 0.28);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--fk-gold-soft);
+  box-shadow: 0 26px 48px -24px rgba(20, 41, 31, 0.38);
+}
+
+.food-card:focus-visible {
+  outline: 2.5px solid var(--fk-gold);
+  outline-offset: 3px;
+}
+
+/* ===== Image & Floating Veg/Non-Veg Badge ===== */
+.food-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e6ebe2;
+}
+
+.food-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.food-card:hover .food-photo img {
+  transform: scale(1.07);
+}
+
+.food-type {
+  position: absolute;
+  top: clamp(8px, 1.1vw, 14px);
+  left: clamp(8px, 1.1vw, 14px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(246, 248, 242, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(20, 41, 31, 0.1);
+  font-size: clamp(0.68rem, 0.8vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  color: var(--fk-forest);
+  box-shadow: 0 4px 12px rgba(20, 41, 31, 0.12);
+}
+
+.food-type::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #23863f;
+  outline: 1.5px solid #23863f;
+  outline-offset: 2px;
+  flex-shrink: 0;
+}
+
+.food-type.nonveg::before {
+  background: #b33a2b;
+  outline-color: #b33a2b;
+}
+
+/* ===== Card Content ===== */
+.food-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 1.6vw, 24px);
+  overflow-wrap: anywhere;
+}
+
+.food-info h2 {
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 1.3vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fk-forest);
+}
+
+.food-info p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 clamp(14px, 1.5vw, 20px);
+  color: var(--fk-muted);
+  font-size: clamp(0.84rem, 0.95vw, 1rem);
+  line-height: 1.55;
+}
+
+/* ===== Footer Row (Price + Subtle Action) ===== */
+.food-footer {
+  margin-top: auto;
+  padding-top: clamp(10px, 1.1vw, 14px);
+  border-top: 1px solid rgba(20, 41, 31, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.food-info strong {
+  font-size: clamp(1.08rem, 1.3vw, 1.38rem);
+  font-weight: 700;
+  color: var(--fk-forest);
+  letter-spacing: -0.01em;
+}
+
+.food-cta {
+  font-size: clamp(0.75rem, 0.85vw, 0.88rem);
+  font-weight: 600;
+  color: #b57914;
+  white-space: nowrap;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.food-card:hover .food-cta {
+  color: var(--fk-forest);
+  transform: translateX(4px);
+}
+
+
+
+/* ===== Header Stage: Mobile (1 animation) → Desktop/Smart Board (2 different animations) ===== */
+.menu-header-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 36px);
+}
+
+.menu-header-copy {
+  min-width: 0;
+}
+
+.fk-anim {
+  width: clamp(54px, 6vw, 96px);
+  height: clamp(54px, 6vw, 96px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(234, 169, 59, 0.16) 0%, rgba(234, 169, 59, 0) 72%);
+}
+
+.fk-anim svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Mobile: sirf left animation dikhegi, right hide rahegi */
+.fk-anim--right {
+  display: none;
+}
+
+/* Bade screens (768px+ / Smart boards): dono sides alag-alag animations */
+@media (min-width: 768px) {
+  .menu-header-stage {
+    flex-direction: row;
+    gap: clamp(20px, 4vw, 64px);
+  }
+
+  .fk-anim--right {
+    display: flex;
+  }
+}
+
+/* Left animation: Flame flicker + rising sparks */
+.fk-ring {
+  stroke: rgba(234, 169, 59, 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  transform-origin: 40px 44px;
+  animation: fkSpinSlow 14s linear infinite;
+}
+
+.fk-flame {
+  fill: rgba(234, 169, 59, 0.22);
+  stroke: var(--fk-forest);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-origin: 40px 58px;
+  animation: fkFlamePulse 2.6s ease-in-out infinite;
+}
+
+.fk-spark {
+  fill: var(--fk-gold);
+}
+
+.fk-spark--1 {
+  animation: fkSparkRise 2.4s ease-out infinite;
+}
+
+.fk-spark--2 {
+  animation: fkSparkRise 2.8s ease-out 0.9s infinite;
+}
+
+/* Right animation: Culinary steam waves + orbiting gold dot */
+.fk-orbit {
+  stroke: rgba(20, 41, 31, 0.18);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 7;
+  transform-origin: 40px 40px;
+  animation: fkSpinReverse 18s linear infinite;
+}
+
+.fk-steam {
+  stroke: var(--fk-forest);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 34;
+  stroke-dashoffset: 0;
+}
+
+.fk-steam--1 {
+  animation: fkSteamDrift 3s ease-in-out infinite;
+}
+
+.fk-steam--2 {
+  stroke: var(--fk-gold);
+  animation: fkSteamDrift 3.4s ease-in-out 0.6s infinite;
+}
+
+.fk-steam--3 {
+  animation: fkSteamDrift 2.8s ease-in-out 1.1s infinite;
+}
+
+.fk-star {
+  fill: var(--fk-gold);
+  transform-origin: 60px 20px;
+  animation: fkTwinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes fkFlamePulse {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.06, 0.96) translateY(-2px); }
+}
+
+@keyframes fkSparkRise {
+  0% { opacity: 0; transform: translateY(8px) scale(0.7); }
+  45% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-18px) scale(1.1); }
+}
+
+@keyframes fkSteamDrift {
+  0%, 100% { opacity: 0.35; transform: translateY(3px); }
+  50% { opacity: 1; transform: translateY(-5px); }
+}
+
+@keyframes fkTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
+@keyframes fkSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fkSpinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-ring,
+  .fk-flame,
+  .fk-spark,
+  .fk-orbit,
+  .fk-steam,
+  .fk-star {
+    animation: none;
+  }
+}

@@ -1,6 +1,9 @@
 
 import { Link } from "react-router-dom";
 import "./Home.css";
+const NEW_YEAR_BANNER =
+  "https://res.cloudinary.com/oeglzzls/image/upload/f_auto,q_auto/Gemini_Generated_Image_b2af635377a7f50a";
+const IS_NEW_YEAR_2027 = true; // Baad mein false kar dena normal Slider ke liye
 
 import heroFood from "../assets/hero-food.png";
 import catBowls from "../assets/cat-bowls.png";
@@ -24,25 +27,51 @@ const Home = () => {
     <main className="home">
 
       {/* Hero Section */}
-      <section className="hero">
-        <Slider />
-
-        <div className="hero-content">
-          <h1>Eat Fresh. Live Better.</h1>
-          <p>
-            Delicious meals made from fresh ingredients, prepared with care.
-          </p>
-
-          <div className="hero-buttons">
-            <Link to="/menu" className="primary-btn">
-              Explore Menu
-            </Link>
-            <Link to="/menu" className="secondary-btn">
-              Order Now
-            </Link>
+      {/* Hero Section */}
+      {IS_NEW_YEAR_2027 ? (
+        <section className="hero hero--ny2027" aria-label="FIRE & KITCHEN New Year 2027">
+          <div className="hero-ny-media">
+            <img
+              src={NEW_YEAR_BANNER}
+              alt="FIRE & KITCHEN — Welcome 2027. A Fresh Year. A Fresh Beginning."
+              className="hero-ny-banner"
+              fetchPriority="high"
+            />
+            <div className="hero-particles" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
           </div>
-        </div>
-      </section>
+          {/* Banner mein button already baked hai, ye invisible link poore banner/CTA ko clickable banata hai */}
+          <Link to="/menu" className="hero-ny-link" aria-label="Explore Our Menu" />
+        </section>
+      ) : (
+        <section className="hero">
+          <Slider />
+
+          <div className="hero-content">
+            <h1>Eat Fresh. Live Better.</h1>
+            <p>
+              Delicious meals made from fresh ingredients, prepared with care.
+            </p>
+
+            <div className="hero-buttons">
+              <Link to="/menu" className="primary-btn">
+                Explore Menu
+              </Link>
+              <Link to="/menu" className="secondary-btn">
+                Order Now
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Story Section */}
       <section className="story">
@@ -59,6 +88,18 @@ const Home = () => {
           <Link to="/about">Know more about us</Link>
         </Reveal>
       </section>
+      {/* New Year Showcase Slider (Hero banner ke saath slider bhi active) */}
+      {IS_NEW_YEAR_2027 && (
+        <section className="ny-showcase" aria-label="Featured Dishes">
+          <div className="ny-showcase-head">
+            <span>NEW YEAR 2027 TABLE</span>
+            <h2>Fresh From Our Kitchen</h2>
+          </div>
+          <div className="ny-showcase-frame">
+            <Slider />
+          </div>
+        </section>
+      )}
 
       {/* Highlights Section */}
       <section className="highlights">
