@@ -48,6 +48,30 @@ const Home = () => {
               <span />
             </div>
           </div>
+          {/* Left & Right Looping Flowers + Crackers Blossom */}
+          <div className="hero-celebration" aria-hidden="true">
+            {/* Left Side */}
+            <div className="celeb-side celeb-left">
+              <span className="cracker-burst cb-1" />
+              <span className="cracker-burst cb-2" />
+              <span className="flower-petal fp-1">✿</span>
+              <span className="flower-petal fp-2">❀</span>
+              <span className="flower-petal fp-3">✦</span>
+              <span className="flower-petal fp-4">✿</span>
+              <span className="flower-petal fp-5">❋</span>
+            </div>
+
+            {/* Right Side */}
+            <div className="celeb-side celeb-right">
+              <span className="cracker-burst cb-1" />
+              <span className="cracker-burst cb-2" />
+              <span className="flower-petal fp-1">❀</span>
+              <span className="flower-petal fp-2">✿</span>
+              <span className="flower-petal fp-3">✦</span>
+              <span className="flower-petal fp-4">❋</span>
+              <span className="flower-petal fp-5">✿</span>
+            </div>
+          </div>
           {/* Banner mein button already baked hai, ye invisible link poore banner/CTA ko clickable banata hai */}
           <Link to="/menu" className="hero-ny-link" aria-label="Explore Our Menu" />
         </section>
