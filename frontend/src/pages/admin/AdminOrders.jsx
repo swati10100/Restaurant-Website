@@ -17,6 +17,7 @@ const AdminOrders = () => {
   const [actionError, setActionError] = useState("");
   const [busy, setBusy] = useState({ id: null, type: "" });
   const [cancelTarget, setCancelTarget] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const [deliveryAgents, setDeliveryAgents] = useState([]);
   const [selectedAgents, setSelectedAgents] = useState({});
@@ -148,6 +149,38 @@ const AdminOrders = () => {
       setCancelTarget(null);
     } catch (err) {
       setActionError(err.message || "Unable to cancel order.");
+    } finally {
+      setBusy({ id: null, type: "" });
+    }
+  };
+
+  // delete function..
+
+  const handleDeleteOrder = async () => {
+    if (!deleteTarget) return;
+
+    try {
+      setBusy({ id: deleteTarget._id, type: "delete" });
+      setActionError("");
+
+      const response = await apiRequest(
+        `/api/admin/orders/${deleteTarget._id}`,
+        { method: "DELETE" }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to delete order.");
+      }
+
+      setOrders((prev) =>
+        prev.filter((order) => order._id !== deleteTarget._id)
+      );
+
+      setDeleteTarget(null);
+    } catch (err) {
+      setActionError(err.message || "Unable to delete order.");
     } finally {
       setBusy({ id: null, type: "" });
     }
@@ -377,6 +410,18 @@ const AdminOrders = () => {
                           Cancel order
                         </button>
                       )}
+
+                      {["Cancelled", "Delivered"].includes(order.orderStatus) && (
+                        <button
+                          type="button"
+                          className="ao-danger"
+                          disabled={isBusy}
+                          onClick={() => setDeleteTarget(order)}
+                        >
+                          Delete Order
+                        </button>
+                      )}
+
                     </div>
                   </div>
                 </article>
@@ -404,6 +449,57 @@ const AdminOrders = () => {
           </div>
         </div>
       )}
+
+      {deleteTarget && (
+        <div
+          className="ao-overlay"
+          onClick={() => {
+            if (!busy.id) setDeleteTarget(null);
+          }}
+        >
+          <div
+            className="ao-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ao-delete-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="ao-delete-modal-title">
+              Delete this order?
+            </h2>
+
+            <p>
+              Are you sure you want to permanently delete order
+              #{shortId(deleteTarget._id)}?
+              This action cannot be undone.
+            </p>
+
+            <div className="ao-modal-actions">
+              <button
+                type="button"
+                className="ao-back"
+                disabled={busy.type === "delete"}
+                onClick={() => setDeleteTarget(null)}
+              >
+                Go back
+              </button>
+
+              <button
+                type="button"
+                className="ao-danger"
+                disabled={busy.type === "delete"}
+                onClick={handleDeleteOrder}
+              >
+                {busy.type === "delete"
+                  ? "Deleting..."
+                  : "Yes, delete order"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+
     </main>
   );
 };

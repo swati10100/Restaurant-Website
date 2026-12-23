@@ -5,6 +5,8 @@ const NEW_YEAR_BANNER =
   "https://res.cloudinary.com/oeglzzls/image/upload/f_auto,q_auto/Gemini_Generated_Image_b2af635377a7f50a";
 const IS_NEW_YEAR_2027 = true; // Baad mein false kar dena normal Slider ke liye
 
+import VideoSection from "../components/VideoSection";
+import kitchenVideo from "../assets/kitchen.mp4";
 import heroFood from "../assets/hero-food.png";
 import catBowls from "../assets/cat-bowls.png";
 import catDrinks from "../assets/cat-drinks.png";
@@ -96,6 +98,13 @@ const Home = () => {
           </div>
         </section>
       )}
+
+      <VideoSection
+        eyebrow="Our kitchen"
+        title="See how we cook"
+        text="A quick look at the care that goes into every dish."
+        src={kitchenVideo}
+      />
 
       {/* Story Section */}
       <section className="story">

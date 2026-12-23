@@ -79,7 +79,7 @@
 .ao-empty h2 { margin: 0; font-size: var(--h3); }
 .ao-empty p { margin: 0 0 8px; color: var(--muted); }
 
-/* Cancel modal */
+/* Confirmation modals */
 .ao-overlay { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: var(--space); background: rgba(12, 25, 18, .65); backdrop-filter: blur(6px); animation: aoFade .2s ease; }
 .ao-modal { width: min(440px, 100%); padding: clamp(20px, 4vw, 30px); border-radius: 20px; background: #fff; animation: aoPop .25s ease; }
 .ao-modal h2 { margin: 0 0 10px; font-size: var(--h3); }
