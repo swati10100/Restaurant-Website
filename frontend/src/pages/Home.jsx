@@ -1,12 +1,9 @@
-
 import { Link } from "react-router-dom";
 import "./Home.css";
-const NEW_YEAR_BANNER =
-  "https://res.cloudinary.com/oeglzzls/image/upload/f_auto,q_auto/Gemini_Generated_Image_b2af635377a7f50a";
+
+import newYearBanner from "../assets/hero-banner.png"; // Agar file ka naam alag hai (.jpg / .webp), toh yahan update kar dena
 const IS_NEW_YEAR_2027 = true; // Baad mein false kar dena normal Slider ke liye
 
-import VideoSection from "../components/VideoSection";
-import kitchenVideo from "../assets/kitchen.mp4";
 import heroFood from "../assets/hero-food.png";
 import catBowls from "../assets/cat-bowls.png";
 import catDrinks from "../assets/cat-drinks.png";
@@ -27,15 +24,13 @@ const categories = [
 const Home = () => {
   return (
     <main className="home">
-
-      {/* Hero Section */}
       {/* Hero Section */}
       {IS_NEW_YEAR_2027 ? (
-        <section className="hero hero--ny2027" aria-label="FIRE & KITCHEN New Year 2027">
+        <section className="hero hero--ny2027" aria-label="Romano New Year 2027">
           <div className="hero-ny-media">
             <img
-              src={NEW_YEAR_BANNER}
-              alt="FIRE & KITCHEN — Welcome 2027. A Fresh Year. A Fresh Beginning."
+              src={newYearBanner}
+              alt="Romano — Welcome 2027. A Fresh Year. A Fresh Beginning."
               className="hero-ny-banner"
               fetchPriority="high"
             />
@@ -50,9 +45,9 @@ const Home = () => {
               <span />
             </div>
           </div>
+
           {/* Left & Right Looping Flowers + Crackers Blossom */}
           <div className="hero-celebration" aria-hidden="true">
-            {/* Left Side */}
             <div className="celeb-side celeb-left">
               <span className="cracker-burst cb-1" />
               <span className="cracker-burst cb-2" />
@@ -63,7 +58,6 @@ const Home = () => {
               <span className="flower-petal fp-5">❋</span>
             </div>
 
-            {/* Right Side */}
             <div className="celeb-side celeb-right">
               <span className="cracker-burst cb-1" />
               <span className="cracker-burst cb-2" />
@@ -74,7 +68,7 @@ const Home = () => {
               <span className="flower-petal fp-5">✿</span>
             </div>
           </div>
-          {/* Banner mein button already baked hai, ye invisible link poore banner/CTA ko clickable banata hai */}
+
           <Link to="/menu" className="hero-ny-link" aria-label="Explore Our Menu" />
         </section>
       ) : (
@@ -99,17 +93,10 @@ const Home = () => {
         </section>
       )}
 
-      <VideoSection
-        eyebrow="Our kitchen"
-        title="See how we cook"
-        text="A quick look at the care that goes into every dish."
-        src={kitchenVideo}
-      />
-
       {/* Story Section */}
       <section className="story">
         <Reveal>
-          <img src={heroFood} alt="Fresh healthy food bowl" />
+          <img src={heroFood} alt="Romano fresh culinary creation" />
         </Reveal>
 
         <Reveal delay={150}>
@@ -121,7 +108,8 @@ const Home = () => {
           <Link to="/about">Know more about us</Link>
         </Reveal>
       </section>
-      {/* New Year Showcase Slider (Hero banner ke saath slider bhi active) */}
+
+      {/* New Year Showcase Slider */}
       {IS_NEW_YEAR_2027 && (
         <section className="ny-showcase" aria-label="Featured Dishes">
           <div className="ny-showcase-head">
@@ -178,7 +166,9 @@ const Home = () => {
                 <img src={category.image} alt={category.name} />
                 <div className="category-overlay">
                   <h3>{category.name}</h3>
-                  <span>Explore Menu <span>→</span></span>
+                  <span>
+                    Explore Menu <span>→</span>
+                  </span>
                 </div>
               </Link>
             </Reveal>
@@ -204,9 +194,9 @@ const Home = () => {
 
         <Reveal delay={150}>
           <div className="special-image">
-            <img src={dishBowl} alt="Fire Kitchen special biryani bowl" />
+            <img src={dishBowl} alt="Romano special biryani bowl" />
             <div className="special-image-label">
-              <span>FIRE KITCHEN</span>
+              <span>ROMANO</span>
               <strong>Made for food lovers</strong>
             </div>
           </div>
@@ -260,7 +250,7 @@ const Home = () => {
             <span>GOOD FOOD. GOOD MOOD.</span>
             <h2>Craving Something Delicious?</h2>
             <p>
-              Your next favourite meal is waiting. Explore the Fire Kitchen menu.
+              Your next favourite meal is waiting. Explore the Romano menu.
             </p>
             <Link to="/menu" className="cta-btn">
               Order Now <span>→</span>
@@ -268,7 +258,6 @@ const Home = () => {
           </Reveal>
         </div>
       </section>
-
     </main>
   );
 };

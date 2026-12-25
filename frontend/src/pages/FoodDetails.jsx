@@ -19,6 +19,8 @@ const FoodDetails = () => {
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchFood = async () => {
       try {
         setLoading(true);
@@ -27,7 +29,9 @@ const FoodDetails = () => {
         setQuantity(1);
         setAdded(false);
 
-        const response = await fetch(`${API_URL}/api/foods/${id}`);
+        const response = await fetch(`${API_URL}/api/foods/${id}`, {
+          signal: controller.signal,
+        });
         const data = await response.json();
 
         if (!response.ok || !data.success) {
@@ -36,13 +40,18 @@ const FoodDetails = () => {
 
         setFood(data.food);
       } catch (err) {
-        setError(err.message || "Unable to load food details.");
+        if (err.name !== "AbortError") {
+          setError(err.message || "Unable to load food details.");
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchFood();
+    return () => controller.abort();
   }, [id]);
 
   const handleAddToCart = () => {
@@ -69,15 +78,23 @@ const FoodDetails = () => {
     <main className="food-details-page">
       <div className="food-details-container">
         <Reveal className="food-details-image">
-          <img src={food.image} alt={food.name} />
+          <img
+            src={food.image}
+            alt={food.name}
+            referrerPolicy="no-referrer"
+          />
         </Reveal>
 
         <Reveal className="food-details-info" delay={150}>
-          <span className={`food-details-type ${/non/i.test(food.foodType) ? "nonveg" : ""}`}>
+          <span
+            className={`food-details-type ${
+              /non/i.test(food.foodType) ? "nonveg" : ""
+            }`}
+          >
             {food.foodType}
           </span>
 
-          <p className="food-details-label">Fire Kitchen special</p>
+          <p className="food-details-label">Romano Atelier Signature</p>
 
           <h1>{food.name}</h1>
 
@@ -85,7 +102,11 @@ const FoodDetails = () => {
 
           <p className="food-details-price">₹{food.price}</p>
 
-          <p className={`food-details-availability ${food.isAvailable ? "" : "off"}`}>
+          <p
+            className={`food-details-availability ${
+              food.isAvailable ? "" : "off"
+            }`}
+          >
             {food.isAvailable ? "Available to order" : "Currently unavailable"}
           </p>
 
@@ -117,7 +138,11 @@ const FoodDetails = () => {
               </div>
 
               <div className="food-actions">
-                <button type="button" className="food-add-cart-btn" onClick={handleAddToCart}>
+                <button
+                  type="button"
+                  className="food-add-cart-btn"
+                  onClick={handleAddToCart}
+                >
                   {added ? "Add More to Cart" : "Add to Cart"} — ₹{total}
                 </button>
 
@@ -133,7 +158,11 @@ const FoodDetails = () => {
                 </button>
 
                 {added && (
-                  <button type="button" className="food-view-cart-btn" onClick={() => navigate("/cart")}>
+                  <button
+                    type="button"
+                    className="food-view-cart-btn"
+                    onClick={() => navigate("/cart")}
+                  >
                     View Cart
                   </button>
                 )}

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCustomerAuth } from "../../context/CustomerAuthContext";
@@ -12,21 +11,23 @@ const CustomerRegister = () => {
     name: "",
     email: "",
     phone: "",
-    password: ""
+    password: "",
   });
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
     setError("");
     setLoading(true);
 
@@ -41,16 +42,22 @@ const CustomerRegister = () => {
   };
 
   return (
-    <div className="customer-auth-page">
+    <main className="customer-auth-page">
       <div className="customer-auth-card">
+        <span className="auth-eyebrow">ROMANO &bull; ATELIER &amp; TABLE</span>
         <h1>Create Account</h1>
-        <p>Join Fire Kitchen and enjoy delicious food.</p>
+        <p className="auth-subtitle">Join Romano and enjoy delicious food.</p>
 
-        {error && <p className="auth-error">{error}</p>}
+        {error && (
+          <p className="auth-error" role="alert">
+            {error}
+          </p>
+        )}
 
         <form onSubmit={handleSubmit}>
-          <label>Full Name</label>
+          <label htmlFor="reg-name">Full Name</label>
           <input
+            id="reg-name"
             type="text"
             name="name"
             value={formData.name}
@@ -62,8 +69,9 @@ const CustomerRegister = () => {
             required
           />
 
-          <label>Email Address</label>
+          <label htmlFor="reg-email">Email Address</label>
           <input
+            id="reg-email"
             type="email"
             name="email"
             value={formData.email}
@@ -73,8 +81,9 @@ const CustomerRegister = () => {
             required
           />
 
-          <label>Phone Number</label>
+          <label htmlFor="reg-phone">Phone Number</label>
           <input
+            id="reg-phone"
             type="tel"
             name="phone"
             value={formData.phone}
@@ -83,8 +92,9 @@ const CustomerRegister = () => {
             autoComplete="tel"
           />
 
-          <label>Password</label>
+          <label htmlFor="reg-password">Password</label>
           <input
+            id="reg-password"
             type="password"
             name="password"
             value={formData.password}
@@ -100,12 +110,12 @@ const CustomerRegister = () => {
           </button>
         </form>
 
-        <p>
+        <p className="auth-switch">
           Already have an account?{" "}
           <Link to="/account/login">Login</Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 };
 

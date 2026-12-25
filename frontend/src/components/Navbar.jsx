@@ -6,6 +6,7 @@ import "./Navbar.css";
 const links = [
   ["/", "Home"],
   ["/menu", "Menu"],
+  ["/gallery", "Gallery"],
   ["/about", "About Us"],
   ["/contact", "Contact"],
 ];
@@ -20,7 +21,6 @@ function Navbar() {
   const { pathname } = useLocation();
   const { customer, logout } = useCustomerAuth();
 
-  // Transparent over the hero on the Home page only
   const overHero = pathname === "/";
   const isDeliveryPage = pathname.startsWith("/delivery");
 
@@ -28,8 +28,8 @@ function Navbar() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 40);
-      if (y > lastY.current + 6 && y > 240) setHidden(true); // scrolling down
-      else if (y < lastY.current - 6) setHidden(false); // scrolling up
+      if (y > lastY.current + 6 && y > 240) setHidden(true);
+      else if (y < lastY.current - 6) setHidden(false);
       lastY.current = y;
     };
 
@@ -38,7 +38,6 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  // Delivery pages have their own layout, so no navbar there
   if (isDeliveryPage) return null;
 
   const closeMenu = () => {
@@ -60,8 +59,12 @@ function Navbar() {
       className={`navbar ${overHero ? "navbar--hero" : ""} ${solid ? "is-solid" : ""} ${hide ? "is-hidden" : ""}`}
     >
       <div className="nav-container">
-        <Link to="/" className="nav-logo" onClick={closeMenu}>
-          fire <span>&amp;</span> Kitchen
+        <Link to="/" className="nav-logo" onClick={closeMenu} aria-label="Romano Home">
+          <span className="nav-logo-crest" aria-hidden="true">R</span>
+          <span className="nav-logo-text">
+            <span className="nav-logo-name">Romano</span>
+            <span className="nav-logo-sub">ATELIER &amp; TABLE</span>
+          </span>
         </Link>
 
         <div className={`nav-links ${menuOpen ? "active" : ""}`}>

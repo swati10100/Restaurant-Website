@@ -4,12 +4,12 @@ import "./Footer.css";
 
 // Apni asli details yahan badal do
 const restaurant = {
-  name: "Fire & Kitchen",
-  tagline: "Fresh, wholesome food cooked with care.",
+  name: "Romano",
+  tagline: "Timeless Italian flavours, crafted with care.",
   address: "123 Main Road, Lucknow, Uttar Pradesh",
   phone: "+91 98765 43210",
   phoneLink: "+919876543210",
-  email: "hello@firekitchen.com",
+  email: "hello@romano.com",
 };
 
 function Footer() {
@@ -22,8 +22,12 @@ function Footer() {
     <footer className="footer">
       <Reveal className="footer-inner">
         <div className="footer-brand">
-          <Link to="/" className="footer-logo">
-            Fire <span>&amp;</span> Kitchen
+          <Link to="/" className="footer-logo" aria-label="Romano Home">
+            <span className="footer-logo-crest" aria-hidden="true">R</span>
+            <span className="footer-logo-text">
+              <span className="footer-logo-name">Romano</span>
+              <span className="footer-logo-sub">ATELIER &amp; TABLE</span>
+            </span>
           </Link>
           <p>{restaurant.tagline}</p>
         </div>
@@ -32,6 +36,7 @@ function Footer() {
           <h4>Explore</h4>
           <Link to="/">Home</Link>
           <Link to="/menu">Menu</Link>
+          <Link to="/gallery">Gallery</Link>
           <Link to="/about">About Us</Link>
           <Link to="/contact">Contact</Link>
         </nav>
@@ -53,9 +58,10 @@ function Footer() {
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {restaurant.name}. All rights reserved.</span>
-        <Link to="/admin/login" className="admin-link">Admin login</Link>
-        <Link to="/delivery/login" className="admin-link">Delivery Login
-        </Link>
+        <div className="footer-bottom-links">
+          <Link to="/admin/login" className="admin-link">Admin Login</Link>
+          <Link to="/delivery/login" className="admin-link">Delivery Login</Link>
+        </div>
       </div>
     </footer>
   );

@@ -1,4 +1,3 @@
-
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import "./Cart.css";
@@ -11,15 +10,16 @@ const Cart = () => {
     cartCount,
     cartTotal,
     updateQuantity,
-    removeFromCart
+    removeFromCart,
   } = useCart();
 
   if (cartItems.length === 0) {
     return (
       <main className="cart-page">
         <div className="cart-empty">
+          <span className="cart-eyebrow">ROMANO &bull; ATELIER &amp; TABLE</span>
           <h1>Your Cart is Empty</h1>
-          <p>Looks like you haven't added anything delicious yet.</p>
+          <p>Looks like you haven&apos;t added anything delicious yet.</p>
 
           <Link to="/menu" className="cart-shop-btn">
             Explore Menu
@@ -33,15 +33,23 @@ const Cart = () => {
     <main className="cart-page">
       <div className="cart-container">
         <header className="cart-header">
+          <span className="cart-eyebrow">ROMANO &bull; ATELIER &amp; TABLE</span>
           <h1>Your Cart</h1>
-          <p>{cartCount} items in your cart</p>
+          <p>
+            {cartCount} {cartCount === 1 ? "item" : "items"} in your cart
+          </p>
         </header>
 
         <div className="cart-layout">
-          <section className="cart-items">
+          <section className="cart-items" aria-label="Cart items">
             {cartItems.map((item) => (
               <article className="cart-item" key={item._id}>
-                <img src={item.image} alt={item.name} />
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
 
                 <div className="cart-item-info">
                   <h2>{item.name}</h2>
@@ -58,7 +66,7 @@ const Cart = () => {
                       −
                     </button>
 
-                    <strong>{item.quantity}</strong>
+                    <strong aria-live="polite">{item.quantity}</strong>
 
                     <button
                       type="button"
@@ -90,12 +98,12 @@ const Cart = () => {
           <aside className="cart-summary">
             <h2>Order Summary</h2>
 
-            <div>
+            <div className="cart-summary-row">
               <span>Subtotal</span>
               <strong>₹{cartTotal}</strong>
             </div>
 
-            <div>
+            <div className="cart-summary-row">
               <span>Delivery Charge</span>
               <strong>Calculated at checkout</strong>
             </div>

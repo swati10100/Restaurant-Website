@@ -1,8 +1,7 @@
-import "./CustomerAuth.css";
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCustomerAuth } from "../../context/CustomerAuthContext";
+import "./CustomerAuth.css";
 
 const CustomerLogin = () => {
   const { login } = useCustomerAuth();
@@ -15,6 +14,8 @@ const CustomerLogin = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
     setError("");
     setLoading(true);
 
@@ -29,16 +30,22 @@ const CustomerLogin = () => {
   };
 
   return (
-    <div className="customer-auth-page">
+    <main className="customer-auth-page">
       <div className="customer-auth-card">
+        <span className="auth-eyebrow">ROMANO &bull; ATELIER &amp; TABLE</span>
         <h1>Welcome Back</h1>
-        <p>Login to your Fire Kitchen account.</p>
+        <p className="auth-subtitle">Login to your Romano account.</p>
 
-        {error && <p className="auth-error">{error}</p>}
+        {error && (
+          <p className="auth-error" role="alert">
+            {error}
+          </p>
+        )}
 
         <form onSubmit={handleSubmit}>
-          <label>Email Address</label>
+          <label htmlFor="login-email">Email Address</label>
           <input
+            id="login-email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -47,8 +54,9 @@ const CustomerLogin = () => {
             required
           />
 
-          <label>Password</label>
+          <label htmlFor="login-password">Password</label>
           <input
+            id="login-password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -62,12 +70,12 @@ const CustomerLogin = () => {
           </button>
         </form>
 
-        <p>
+        <p className="auth-switch">
           Don't have an account?{" "}
           <Link to="/account/register">Create Account</Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 };
 

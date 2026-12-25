@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { customerApiRequest } from "../../services/customerApi";
 import "./CustomerOrders.css";
 
@@ -16,54 +16,77 @@ const MyOrders = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let active = true;
+
     const fetchOrders = async () => {
       try {
-        const response = await customerApiRequest(
-          "/api/customer/orders"
-        );
-
+        const response = await customerApiRequest("/api/customer/orders");
         const data = await response.json();
 
         if (!response.ok) {
           throw new Error(data.message || "Unable to fetch orders.");
         }
 
-        setOrders(data.orders || []);
+        if (active) {
+          setOrders(data.orders || []);
+        }
       } catch (err) {
-        setError(err.message || "Something went wrong.");
+        if (active) {
+          setError(err.message || "Something went wrong.");
+        }
       } finally {
-        setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     };
 
     fetchOrders();
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const getStatusIndex = (status) => {
-    return STATUS_STEPS.indexOf(status);
-  };
+  const getStatusIndex = (status) => STATUS_STEPS.indexOf(status);
 
   if (loading) {
-    return <div className="my-orders-page">Loading your orders...</div>;
+    return (
+      <main className="my-orders-page">
+        <div className="orders-status-box">Loading your orders...</div>
+      </main>
+    );
   }
 
   if (error) {
-    return <div className="my-orders-page">{error}</div>;
+    return (
+      <main className="my-orders-page">
+        <div className="orders-status-box orders-status-error" role="alert">
+          <p>{error}</p>
+          <Link to="/menu" className="orders-action-link">
+            Back to Menu
+          </Link>
+        </div>
+      </main>
+    );
   }
 
   return (
-    <div className="my-orders-page">
+    <main className="my-orders-page">
       <div className="my-orders-container">
+        <span className="orders-eyebrow">ROMANO &bull; ATELIER &amp; TABLE</span>
         <h1>My Orders</h1>
 
         <p className="orders-subtitle">
-          Track and manage your Fire Kitchen orders.
+          Track and manage your Romano orders.
         </p>
 
         {orders.length === 0 ? (
           <div className="empty-orders">
             <h2>No Orders Yet</h2>
-            <p>Your delicious journey starts with your first order.</p>
+            <p>Your culinary journey starts with your first order.</p>
+            <Link to="/menu" className="orders-action-link">
+              Explore Menu
+            </Link>
           </div>
         ) : (
           <div className="orders-list">
@@ -72,13 +95,11 @@ const MyOrders = () => {
               const currentIndex = getStatusIndex(order.orderStatus);
 
               return (
-                <div className="order-card" key={order._id}>
+                <article className="order-card" key={order._id}>
                   <div className="order-header">
                     <div>
                       <span>Order ID</span>
-                      <strong>
-                        #{order._id.slice(-8).toUpperCase()}
-                      </strong>
+                      <strong>#{order._id.slice(-8).toUpperCase()}</strong>
                     </div>
 
                     <span
@@ -92,7 +113,7 @@ const MyOrders = () => {
 
                   {isCancelled ? (
                     <div className="cancelled-tracking">
-                      <span className="cancelled-icon">×</span>
+                      <span className="cancelled-icon" aria-hidden="true">×</span>
                       <div>
                         <strong>Order Cancelled</strong>
                         <p>
@@ -118,7 +139,6 @@ const MyOrders = () => {
                       {STATUS_STEPS.map((step, index) => {
                         const isCompleted =
                           currentIndex >= 0 && index <= currentIndex;
-
                         const isCurrent = index === currentIndex;
 
                         return (
@@ -141,33 +161,35 @@ const MyOrders = () => {
 
                   <div className="order-items">
                     {order.items.map((item, index) => (
-                      <div className="order-item" key={index}>
+                      <div className="order-item" key={item._id || index}>
                         <div>
                           <strong>{item.name}</strong>
                           <p>Quantity: {item.quantity}</p>
                         </div>
 
-                        <strong>
-                          ₹{item.price * item.quantity}
-                        </strong>
+                        <strong>₹{item.price * item.quantity}</strong>
                       </div>
                     ))}
                   </div>
 
                   <div className="order-footer">
                     <span>
-                      {new Date(order.createdAt).toLocaleDateString("en-IN")}
+                      {new Date(order.createdAt).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
                     </span>
 
                     <strong>Total: ₹{order.totalAmount}</strong>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 };
 

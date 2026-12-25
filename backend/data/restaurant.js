@@ -1,6 +1,6 @@
 // Edit your restaurant details here once. Footer and Contact page both use them.
 export const restaurant = {
-  name: "Fire & Kitchen",
+  name: "Romano",
   tagline: "Fresh, wholesome food cooked with care.",
   address: "123 Main Road, Lucknow, Uttar Pradesh",
   phone: "+91 98765 43210",

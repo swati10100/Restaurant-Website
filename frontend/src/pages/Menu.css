@@ -1,25 +1,27 @@
 /* ===== Base Container (Mobile → 4K / Smart Board) ===== */
 .menu {
-  --fk-forest: #14291f;
-  --fk-forest-soft: #1e3b2d;
-  --fk-cream: #f6f8f2;
-  --fk-gold: #eaa93b;
-  --fk-gold-soft: rgba(234, 169, 59, 0.22);
-  --fk-muted: #526158;
-  --fk-surface: #ffffff;
-  --fk-border: rgba(20, 41, 31, 0.08);
+  --fk-obsidian: #0b0a09;
+  --fk-espresso: #161310;
+  --fk-ivory: #f4efe6;
+  --fk-gold: #c6a15b;
+  --fk-gold-bright: #d8b570;
+  --fk-gold-soft: rgba(198, 161, 91, 0.34);
+  --fk-muted: rgba(244, 239, 230, 0.72);
+  --fk-surface: rgba(22, 19, 16, 0.88);
+  --fk-border: rgba(198, 161, 91, 0.18);
 
   width: 100%;
   max-width: min(100%, 1680px);
   margin: 0 auto;
-  padding: clamp(32px, 5vw, 88px) clamp(14px, 3.5vw, 64px) clamp(56px, 7vw, 120px);
-  color: var(--fk-forest);
+  padding: clamp(72px, 7vw, 118px) clamp(14px, 3.5vw, 64px) clamp(56px, 7vw, 120px);
+  background: var(--fk-obsidian);
+  color: var(--fk-ivory);
   box-sizing: border-box;
 }
 
 /* ===== Header ===== */
 .menu-header {
-  max-width: 760px;
+  max-width: 860px;
   margin: 0 auto clamp(28px, 4.5vw, 64px);
   text-align: center;
 }
@@ -29,19 +31,19 @@
   margin-bottom: clamp(8px, 1vw, 14px);
   font-size: clamp(0.72rem, 0.9vw, 0.95rem);
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--fk-gold);
 }
 
 .menu-header h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
   font-size: clamp(2.1rem, 4.2vw, 4.25rem);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--fk-forest);
+  letter-spacing: -0.01em;
+  color: var(--fk-ivory);
 }
 
 .menu-header p {
@@ -54,10 +56,66 @@
 .menu-divider {
   display: block;
   width: clamp(56px, 6vw, 96px);
-  height: 2.5px;
+  height: 2px;
   margin: clamp(16px, 2vw, 26px) auto 0;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, var(--fk-gold), transparent);
+}
+
+/* ===== Search & Filter Toolbar ===== */
+.menu-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: clamp(20px, 2.4vw, 32px);
+}
+
+.menu-search {
+  min-width: min(100%, 260px);
+  padding: 0.72rem 1.05rem;
+  background: var(--fk-espresso);
+  border: 1px solid rgba(198, 161, 91, 0.34);
+  color: var(--fk-ivory);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-search::placeholder {
+  color: rgba(244, 239, 230, 0.45);
+}
+
+.menu-search:focus {
+  border-color: var(--fk-gold);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.14);
+}
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.menu-filter-btn {
+  padding: 0.62rem 1.15rem;
+  background: transparent;
+  border: 1px solid rgba(198, 161, 91, 0.32);
+  color: rgba(244, 239, 230, 0.82);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.menu-filter-btn:hover,
+.menu-filter-btn.is-active {
+  background: var(--fk-gold);
+  border-color: var(--fk-gold);
+  color: var(--fk-obsidian);
 }
 
 .menu-status {
@@ -122,7 +180,7 @@
   color: inherit;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 12px 32px -22px rgba(20, 41, 31, 0.28);
+  box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.72);
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -132,7 +190,7 @@
 .food-card:hover {
   transform: translateY(-6px);
   border-color: var(--fk-gold-soft);
-  box-shadow: 0 26px 48px -24px rgba(20, 41, 31, 0.38);
+  box-shadow: 0 26px 50px -24px rgba(0, 0, 0, 0.88);
 }
 
 .food-card:focus-visible {
@@ -145,7 +203,7 @@
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #e6ebe2;
+  background: var(--fk-espresso);
 }
 
 .food-photo img {
@@ -169,16 +227,16 @@
   gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(246, 248, 242, 0.92);
+  background: rgba(11, 10, 9, 0.86);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(20, 41, 31, 0.1);
+  border: 1px solid rgba(198, 161, 91, 0.36);
   font-size: clamp(0.68rem, 0.8vw, 0.8rem);
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: capitalize;
-  color: var(--fk-forest);
-  box-shadow: 0 4px 12px rgba(20, 41, 31, 0.12);
+  color: var(--fk-ivory);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .food-type::before {
@@ -186,15 +244,15 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #23863f;
-  outline: 1.5px solid #23863f;
+  background: #36b35a;
+  outline: 1.5px solid #36b35a;
   outline-offset: 2px;
   flex-shrink: 0;
 }
 
 .food-type.nonveg::before {
-  background: #b33a2b;
-  outline-color: #b33a2b;
+  background: #e05a47;
+  outline-color: #e05a47;
 }
 
 /* ===== Card Content ===== */
@@ -208,11 +266,11 @@
 
 .food-info h2 {
   margin: 0 0 6px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
   font-size: clamp(1.05rem, 1.3vw, 1.4rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
-  color: var(--fk-forest);
+  color: var(--fk-ivory);
 }
 
 .food-info p {
@@ -230,7 +288,7 @@
 .food-footer {
   margin-top: auto;
   padding-top: clamp(10px, 1.1vw, 14px);
-  border-top: 1px solid rgba(20, 41, 31, 0.08);
+  border-top: 1px solid rgba(198, 161, 91, 0.16);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -241,24 +299,22 @@
 .food-info strong {
   font-size: clamp(1.08rem, 1.3vw, 1.38rem);
   font-weight: 700;
-  color: var(--fk-forest);
+  color: var(--fk-gold);
   letter-spacing: -0.01em;
 }
 
 .food-cta {
   font-size: clamp(0.75rem, 0.85vw, 0.88rem);
   font-weight: 600;
-  color: #b57914;
+  color: var(--fk-ivory);
   white-space: nowrap;
   transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .food-card:hover .food-cta {
-  color: var(--fk-forest);
+  color: var(--fk-gold-bright);
   transform: translateX(4px);
 }
-
-
 
 /* ===== Header Stage: Mobile (1 animation) → Desktop/Smart Board (2 different animations) ===== */
 .menu-header-stage {
@@ -281,7 +337,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(234, 169, 59, 0.16) 0%, rgba(234, 169, 59, 0) 72%);
+  background: radial-gradient(circle, rgba(198, 161, 91, 0.18) 0%, rgba(198, 161, 91, 0) 72%);
 }
 
 .fk-anim svg {
@@ -309,7 +365,7 @@
 
 /* Left animation: Flame flicker + rising sparks */
 .fk-ring {
-  stroke: rgba(234, 169, 59, 0.35);
+  stroke: rgba(198, 161, 91, 0.42);
   stroke-width: 1.5;
   stroke-dasharray: 6 6;
   transform-origin: 40px 44px;
@@ -317,8 +373,8 @@
 }
 
 .fk-flame {
-  fill: rgba(234, 169, 59, 0.22);
-  stroke: var(--fk-forest);
+  fill: rgba(198, 161, 91, 0.24);
+  stroke: var(--fk-gold);
   stroke-width: 2;
   stroke-linejoin: round;
   transform-origin: 40px 58px;
@@ -326,7 +382,7 @@
 }
 
 .fk-spark {
-  fill: var(--fk-gold);
+  fill: var(--fk-gold-bright);
 }
 
 .fk-spark--1 {
@@ -339,7 +395,7 @@
 
 /* Right animation: Culinary steam waves + orbiting gold dot */
 .fk-orbit {
-  stroke: rgba(20, 41, 31, 0.18);
+  stroke: rgba(198, 161, 91, 0.26);
   stroke-width: 1.5;
   stroke-dasharray: 3 7;
   transform-origin: 40px 40px;
@@ -347,7 +403,7 @@
 }
 
 .fk-steam {
-  stroke: var(--fk-forest);
+  stroke: var(--fk-ivory);
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-dasharray: 34;
