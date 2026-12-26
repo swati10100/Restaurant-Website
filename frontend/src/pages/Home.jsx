@@ -5,20 +5,29 @@ import newYearBanner from "../assets/hero-banner.png"; // Agar file ka naam alag
 const IS_NEW_YEAR_2027 = true; // Baad mein false kar dena normal Slider ke liye
 
 import heroFood from "../assets/hero-food.png";
-import catBowls from "../assets/cat-bowls.png";
-import catDrinks from "../assets/cat-drinks.png";
-import catMains from "../assets/cat-mains.png";
-import catSalads from "../assets/cat-salads.png";
-import dishBowl from "../assets/dish-bowl.png";
+
 
 import Slider from "../components/Slider";
 import Reveal from "../components/Reveal";
 
+import dishBowl from "../assets/dish-bowl.png";
 const categories = [
-  { name: "Bowls", image: catBowls },
-  { name: "Mains", image: catMains },
-  { name: "Salads", image: catSalads },
-  { name: "Drinks", image: catDrinks },
+  {
+    name: "Bowls",
+    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=75"
+  },
+  {
+    name: "Mains",
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=75"
+  },
+  {
+    name: "Salads",
+    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=75"
+  },
+  {
+    name: "Drinks",
+    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&q=75"
+  },
 ];
 
 const Home = () => {
