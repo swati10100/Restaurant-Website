@@ -18,8 +18,15 @@ dotenv.config();
 const app = express();
 
 // Middlewares
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://firekitchen.onrender.com",
+    "https://romano-demo.onrender.com",
+    "https://romano.onrender.com"
+];
+
 app.use(cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true
 }));
 
