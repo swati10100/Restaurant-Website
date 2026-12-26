@@ -21,7 +21,9 @@ const app = express();
 const allowedOrigins = [
     "http://localhost:5173",
     "https://firekitchen.onrender.com",
-    "https://restaurant-website-upmc.onrender.com"
+    "https://restaurant-website-upmc.onrender.com",
+    "https://romano-demo.onrender.com",
+    "https://romano.onrender.com"
 ];
 
 app.use(cors({
