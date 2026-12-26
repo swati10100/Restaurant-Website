@@ -1,6 +1,5 @@
-
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./AdminAddFood.css";
 import { apiRequest } from "../../services/api";
 
@@ -14,7 +13,7 @@ function AdminAddFood() {
     category: "",
     image: "",
     foodType: "Veg",
-    isAvailable: true
+    isAvailable: true,
   });
 
   const [loading, setLoading] = useState(false);
@@ -22,10 +21,10 @@ function AdminAddFood() {
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
-    setFormData({
-      ...formData,
-      [name]: type === "checkbox" ? checked : value
-    });
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -37,12 +36,12 @@ function AdminAddFood() {
       const response = await apiRequest("/api/foods", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           ...formData,
-          price: Number(formData.price)
-        })
+          price: Number(formData.price),
+        }),
       });
       const data = await response.json();
 
@@ -50,9 +49,7 @@ function AdminAddFood() {
         throw new Error(data.message || "Unable to add food");
       }
 
-      alert("Food added successfully!");
       navigate("/admin/foods");
-
     } catch (error) {
       alert(error.message);
     } finally {
@@ -61,40 +58,51 @@ function AdminAddFood() {
   };
 
   return (
-    <div className="admin-add-food">
-      <div className="add-food-heading">
-        <h1>Add New Food</h1>
-        <p>Add a new item to your restaurant menu.</p>
-      </div>
+    <section className="admin-add-food" aria-label="Add New Food">
+      <header className="add-food-heading">
+        <div>
+          <span className="add-food-eyebrow">ROMANO &bull; CULINARY CATALOG</span>
+          <h1>Add New Food</h1>
+          <p>Add a new signature item to Romano&apos;s menu.</p>
+        </div>
+
+        <Link to="/admin/foods" className="add-food-back-link">
+          ← Back to Foods
+        </Link>
+      </header>
 
       <form className="add-food-form" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label>Food Name</label>
+          <label htmlFor="food-name">Food Name</label>
           <input
+            id="food-name"
             type="text"
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="Enter food name"
+            placeholder="e.g. Truffle Burrata Pizza"
             required
           />
         </div>
 
         <div className="form-group">
-          <label>Description</label>
+          <label htmlFor="food-description">Description</label>
           <textarea
+            id="food-description"
             name="description"
+            rows="4"
             value={formData.description}
             onChange={handleChange}
-            placeholder="Enter food description"
+            placeholder="Describe ingredients, plating, and flavor notes"
             required
           />
         </div>
 
         <div className="form-row">
           <div className="form-group">
-            <label>Price (₹)</label>
+            <label htmlFor="food-price">Price (₹)</label>
             <input
+              id="food-price"
               type="number"
               name="price"
               min="0"
@@ -107,8 +115,9 @@ function AdminAddFood() {
           </div>
 
           <div className="form-group">
-            <label>Category</label>
+            <label htmlFor="food-category">Category</label>
             <input
+              id="food-category"
               type="text"
               name="category"
               value={formData.category}
@@ -119,32 +128,48 @@ function AdminAddFood() {
           </div>
         </div>
 
-        <div className="form-group">
-          <label>Food Image URL</label>
-          <input
-            type="url"
-            name="image"
-            value={formData.image}
-            onChange={handleChange}
-            placeholder="Paste image URL"
-            required
-          />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="food-image">Food Image URL</label>
+            <input
+              id="food-image"
+              type="url"
+              name="image"
+              value={formData.image}
+              onChange={handleChange}
+              placeholder="Paste image URL"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="food-type">Food Type</label>
+            <select
+              id="food-type"
+              name="foodType"
+              value={formData.foodType}
+              onChange={handleChange}
+            >
+              <option value="Veg">Veg</option>
+              <option value="Non-Veg">Non-Veg</option>
+            </select>
+          </div>
         </div>
 
-        <div className="form-group">
-          <label>Food Type</label>
-          <select
-            name="foodType"
-            value={formData.foodType}
-            onChange={handleChange}
-          >
-            <option value="Veg">Veg</option>
-            <option value="Non-Veg">Non-Veg</option>
-          </select>
-        </div>
+        {formData.image.trim() && (
+          <div className="add-food-preview">
+            <span>Preview</span>
+            <img
+              src={formData.image.trim()}
+              alt={formData.name || "Food preview"}
+              referrerPolicy="no-referrer"
+            />
+          </div>
+        )}
 
-        <label className="availability-check">
+        <label className="availability-check" htmlFor="food-available">
           <input
+            id="food-available"
             type="checkbox"
             name="isAvailable"
             checked={formData.isAvailable}
@@ -153,11 +178,13 @@ function AdminAddFood() {
           Food is available
         </label>
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Adding Food..." : "Add Food"}
-        </button>
+        <div className="add-food-actions">
+          <button type="submit" className="add-food-submit" disabled={loading}>
+            {loading ? "Adding Food..." : "Add Food"}
+          </button>
+        </div>
       </form>
-    </div>
+    </section>
   );
 }
 

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./AdminFoods.css";
@@ -15,6 +14,7 @@ function AdminFoods() {
 
   const fetchFoods = async () => {
     try {
+      setError("");
       const response = await apiRequest("/api/foods");
       const data = await response.json();
 
@@ -22,9 +22,9 @@ function AdminFoods() {
         throw new Error(data.message || "Failed to fetch foods");
       }
 
-      setFoods(data.foods);
+      setFoods(data.foods || []);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Failed to fetch foods");
     } finally {
       setLoading(false);
     }
@@ -43,7 +43,7 @@ function AdminFoods() {
       setDeletingId(id);
 
       const response = await apiRequest(`/api/foods/${id}`, {
-        method: "DELETE"
+        method: "DELETE",
       });
 
       const data = await response.json();
@@ -64,13 +64,13 @@ function AdminFoods() {
     setEditingId(food._id);
 
     setEditForm({
-      name: food.name,
+      name: food.name || "",
       description: food.description || "",
-      price: food.price,
-      category: food.category,
-      image: food.image,
-      foodType: food.foodType,
-      isAvailable: food.isAvailable
+      price: food.price ?? "",
+      category: food.category || "",
+      image: food.image || "",
+      foodType: food.foodType || "Veg",
+      isAvailable: Boolean(food.isAvailable),
     });
   };
 
@@ -84,7 +84,7 @@ function AdminFoods() {
 
     setEditForm((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
@@ -95,12 +95,12 @@ function AdminFoods() {
       const response = await apiRequest(`/api/foods/${id}`, {
         method: "PUT",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           ...editForm,
-          price: Number(editForm.price)
-        })
+          price: Number(editForm.price),
+        }),
       });
 
       const data = await response.json();
@@ -110,13 +110,11 @@ function AdminFoods() {
       }
 
       setFoods((prev) =>
-        prev.map((food) => food._id === id ? data.food : food)
+        prev.map((food) => (food._id === id ? data.food : food))
       );
 
       setEditingId(null);
       setEditForm({});
-
-      alert("Food updated successfully!");
     } catch (err) {
       alert(err.message);
     } finally {
@@ -125,25 +123,35 @@ function AdminFoods() {
   };
 
   if (loading) {
-    return <p className="admin-food-message">Loading foods...</p>;
+    return <p className="admin-food-message">Loading Romano menu items...</p>;
   }
 
   if (error) {
-    return <p className="admin-food-message">{error}</p>;
+    return (
+      <div className="admin-food-message admin-food-error" role="alert">
+        <p>{error}</p>
+        <button type="button" className="food-retry-btn" onClick={fetchFoods}>
+          Retry
+        </button>
+      </div>
+    );
   }
 
   return (
-    <div className="admin-foods">
-      <div className="admin-foods-header">
+    <section className="admin-foods" aria-label="Manage Foods">
+      <header className="admin-foods-header">
         <div>
+          <span className="admin-foods-eyebrow">
+            ROMANO &bull; CULINARY CATALOG
+          </span>
           <h1>Manage Foods</h1>
-          <p>Manage all your restaurant food items.</p>
+          <p>Curate, price, and update Romano&apos;s kitchen menu.</p>
         </div>
 
         <Link to="/admin/add-food" className="add-food-btn">
           + Add New Food
         </Link>
-      </div>
+      </header>
 
       <div className="admin-foods-table-wrapper">
         <table className="admin-foods-table">
@@ -161,156 +169,201 @@ function AdminFoods() {
           <tbody>
             {foods.length === 0 ? (
               <tr>
-                <td colSpan="6">No foods found.</td>
+                <td colSpan="6" className="empty-foods-cell">
+                  No foods found. Add your first dish to get started.
+                </td>
               </tr>
             ) : (
-              foods.map((food) => (
-                <tr key={food._id}>
-                  <td className="food-info">
-                    {editingId === food._id ? (
-                      <div className="food-edit-inputs">
+              foods.map((food) => {
+                const isEditing = editingId === food._id;
+
+                return (
+                  <tr
+                    key={food._id}
+                    className={isEditing ? "is-editing" : undefined}
+                  >
+                    <td className="food-info">
+                      {isEditing ? (
+                        <div className="food-edit-inputs">
+                          <input
+                            type="text"
+                            name="name"
+                            value={editForm.name}
+                            onChange={handleEditChange}
+                            placeholder="Food name"
+                            required
+                          />
+
+                          <input
+                            type="url"
+                            name="image"
+                            value={editForm.image}
+                            onChange={handleEditChange}
+                            placeholder="Image URL"
+                            required
+                          />
+
+                          <textarea
+                            name="description"
+                            value={editForm.description}
+                            onChange={handleEditChange}
+                            placeholder="Description"
+                            rows="2"
+                          />
+                        </div>
+                      ) : (
+                        <div className="food-preview">
+                          <img
+                            src={food.image}
+                            alt={food.name}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                          />
+                          <div>
+                            <span className="food-name">{food.name}</span>
+                            {food.description && (
+                              <small className="food-desc">
+                                {food.description}
+                              </small>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </td>
+
+                    <td>
+                      {isEditing ? (
                         <input
                           type="text"
-                          name="name"
-                          value={editForm.name}
+                          className="food-inline-input"
+                          name="category"
+                          value={editForm.category}
                           onChange={handleEditChange}
-                          placeholder="Food name"
                           required
                         />
+                      ) : (
+                        <span className="food-category-pill">
+                          {food.category}
+                        </span>
+                      )}
+                    </td>
 
+                    <td>
+                      {isEditing ? (
                         <input
-                          type="url"
-                          name="image"
-                          value={editForm.image}
+                          type="number"
+                          className="food-inline-input food-price-input"
+                          name="price"
+                          min="0"
+                          step="0.01"
+                          value={editForm.price}
                           onChange={handleEditChange}
-                          placeholder="Image URL"
                           required
                         />
+                      ) : (
+                        <strong className="food-price">
+                          ₹{Number(food.price || 0).toLocaleString("en-IN")}
+                        </strong>
+                      )}
+                    </td>
 
-                        <textarea
-                          name="description"
-                          value={editForm.description}
+                    <td>
+                      {isEditing ? (
+                        <select
+                          className="food-inline-select"
+                          name="foodType"
+                          value={editForm.foodType}
                           onChange={handleEditChange}
-                          placeholder="Description"
-                        />
-                      </div>
-                    ) : (
-                      <>
-                        <img src={food.image} alt={food.name} />
-                        <span>{food.name}</span>
-                      </>
-                    )}
-                  </td>
-
-                  <td>
-                    {editingId === food._id ? (
-                      <input
-                        type="text"
-                        name="category"
-                        value={editForm.category}
-                        onChange={handleEditChange}
-                        required
-                      />
-                    ) : (
-                      food.category
-                    )}
-                  </td>
-
-                  <td>
-                    {editingId === food._id ? (
-                      <input
-                        type="number"
-                        name="price"
-                        min="0"
-                        step="0.01"
-                        value={editForm.price}
-                        onChange={handleEditChange}
-                        required
-                      />
-                    ) : (
-                      `₹${food.price}`
-                    )}
-                  </td>
-
-                  <td>
-                    {editingId === food._id ? (
-                      <select
-                        name="foodType"
-                        value={editForm.foodType}
-                        onChange={handleEditChange}
-                      >
-                        <option value="Veg">Veg</option>
-                        <option value="Non-Veg">Non-Veg</option>
-                      </select>
-                    ) : (
-                      food.foodType
-                    )}
-                  </td>
-
-                  <td>
-                    {editingId === food._id ? (
-                      <label className="availability-check">
-                        <input
-                          type="checkbox"
-                          name="isAvailable"
-                          checked={editForm.isAvailable}
-                          onChange={handleEditChange}
-                        />
-                        Available
-                      </label>
-                    ) : (
-                      <span
-                        className={
-                          food.isAvailable ? "available" : "unavailable"
-                        }
-                      >
-                        {food.isAvailable ? "Available" : "Unavailable"}
-                      </span>
-                    )}
-                  </td>
-
-                  <td className="food-actions">
-                    {editingId === food._id ? (
-                      <>
-                        <button
-                          onClick={() => saveFood(food._id)}
-                          disabled={savingId === food._id}
                         >
-                          {savingId === food._id ? "Saving..." : "Save"}
-                        </button>
+                          <option value="Veg">Veg</option>
+                          <option value="Non-Veg">Non-Veg</option>
+                        </select>
+                      ) : (
+                        <span
+                          className={`food-type-badge ${
+                            food.foodType === "Non-Veg" ? "non-veg" : "veg"
+                          }`}
+                        >
+                          {food.foodType}
+                        </span>
+                      )}
+                    </td>
 
-                        <button
-                          onClick={cancelEditing}
-                          disabled={savingId === food._id}
+                    <td>
+                      {isEditing ? (
+                        <label className="availability-check">
+                          <input
+                            type="checkbox"
+                            name="isAvailable"
+                            checked={editForm.isAvailable}
+                            onChange={handleEditChange}
+                          />
+                          Available
+                        </label>
+                      ) : (
+                        <span
+                          className={`food-status ${
+                            food.isAvailable ? "available" : "unavailable"
+                          }`}
                         >
-                          Cancel
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button
-                          onClick={() => startEditing(food)}
-                          disabled={editingId !== null || deletingId !== null}
-                        >
-                          Edit
-                        </button>
+                          {food.isAvailable ? "Available" : "Unavailable"}
+                        </span>
+                      )}
+                    </td>
 
-                        <button
-                          onClick={() => deleteFood(food._id)}
-                          disabled={deletingId === food._id || editingId !== null}
-                        >
-                          {deletingId === food._id ? "Deleting..." : "Delete"}
-                        </button>
-                      </>
-                    )}
-                  </td>
-                </tr>
-              ))
+                    <td className="food-actions">
+                      {isEditing ? (
+                        <>
+                          <button
+                            type="button"
+                            className="btn-save"
+                            onClick={() => saveFood(food._id)}
+                            disabled={savingId === food._id}
+                          >
+                            {savingId === food._id ? "Saving..." : "Save"}
+                          </button>
+
+                          <button
+                            type="button"
+                            className="btn-cancel"
+                            onClick={cancelEditing}
+                            disabled={savingId === food._id}
+                          >
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            className="btn-edit"
+                            onClick={() => startEditing(food)}
+                            disabled={editingId !== null || deletingId !== null}
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            type="button"
+                            className="btn-delete"
+                            onClick={() => deleteFood(food._id)}
+                            disabled={
+                              deletingId === food._id || editingId !== null
+                            }
+                          >
+                            {deletingId === food._id ? "Deleting..." : "Delete"}
+                          </button>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })
             )}
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   );
 }
 

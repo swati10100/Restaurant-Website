@@ -64,15 +64,18 @@ const AdminOrders = () => {
     fetchDeliveryAgents();
   }, []);
 
-  // Esc closes the cancel box
+  // Esc closes either confirmation modal
   useEffect(() => {
-    if (!cancelTarget) return;
+    if (!cancelTarget && !deleteTarget) return;
     const onKey = (e) => {
-      if (e.key === "Escape" && !busy.id) setCancelTarget(null);
+      if (e.key === "Escape" && !busy.id) {
+        setCancelTarget(null);
+        setDeleteTarget(null);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [cancelTarget, busy.id]);
+  }, [cancelTarget, deleteTarget, busy.id]);
 
   const replaceOrder = (updated) =>
     setOrders((prev) => prev.map((item) => (item._id === updated._id ? updated : item)));
@@ -154,8 +157,6 @@ const AdminOrders = () => {
     }
   };
 
-  // delete function..
-
   const handleDeleteOrder = async () => {
     if (!deleteTarget) return;
 
@@ -198,7 +199,7 @@ const AdminOrders = () => {
     return (
       <main className="ao-page">
         <div className="ao-empty" role="alert">
-          <h2>Couldn’t load orders</h2>
+          <h2>Couldn&apos;t load orders</h2>
           <p>{error}</p>
           <button type="button" className="ao-primary" onClick={fetchOrders}>Try again</button>
         </div>
@@ -226,9 +227,9 @@ const AdminOrders = () => {
     <main className="ao-page">
       <Reveal as="header" className="ao-header">
         <div>
-          <p className="ao-eyebrow">Order management</p>
+          <p className="ao-eyebrow">ROMANO &bull; ORDER MANAGEMENT</p>
           <h1>Customer Orders</h1>
-          <p className="ao-sub">View and manage customer orders.</p>
+          <p className="ao-sub">View, track, and dispatch Romano customer orders.</p>
         </div>
         <div className="ao-count">
           <strong>{orders.length}</strong>
@@ -333,7 +334,12 @@ const AdminOrders = () => {
                       <div className="ao-item" key={item.food || index}>
                         <div className="ao-item-info">
                           {item.image ? (
-                            <img src={item.image} alt={item.name} loading="lazy" />
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                            />
                           ) : (
                             <div className="ao-noimg">No image</div>
                           )}
@@ -421,7 +427,6 @@ const AdminOrders = () => {
                           Delete Order
                         </button>
                       )}
-
                     </div>
                   </div>
                 </article>
@@ -498,8 +503,6 @@ const AdminOrders = () => {
           </div>
         </div>
       )}
-
-
     </main>
   );
 };

@@ -64,30 +64,33 @@ function StatCard({ label, value, prefix = "", note, icon, tone, loading }) {
 }
 
 function AdminDashboard() {
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 960);
   const [stats, setStats] = useState({ foods: 0, orders: 0, users: 0, revenue: 0 });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
+
     const loadStats = async () => {
-      // Both requests run together, and one failing does not stop the other
       const [foodsRes, ordersRes] = await Promise.allSettled([
         fetch(`${API_URL}/api/foods`).then((r) => r.json()),
         apiRequest("/api/admin/orders").then((r) => r.json()),
       ]);
 
+      if (!active) return;
+
       const next = {};
 
-      if (foodsRes.status === "fulfilled" && foodsRes.value.success) {
+      if (foodsRes.status === "fulfilled" && foodsRes.value?.success) {
         next.foods = (foodsRes.value.foods || []).length;
       }
 
-      if (ordersRes.status === "fulfilled" && ordersRes.value.success) {
+      if (ordersRes.status === "fulfilled" && ordersRes.value?.success) {
         const orders = ordersRes.value.orders || [];
         next.orders = orders.length;
         next.revenue = orders
           .filter((o) => o.orderStatus !== "Cancelled")
           .reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
-        // Customers who have placed at least one order
         next.users = new Set(
           orders
             .map((o) => o.customer?._id || o.customer?.email || (typeof o.customer === "string" ? o.customer : null))
@@ -100,6 +103,9 @@ function AdminDashboard() {
     };
 
     loadStats();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const hour = new Date().getHours();
@@ -114,17 +120,24 @@ function AdminDashboard() {
   ];
 
   return (
-    <div className="admin-layout">
-      <AdminSidebar />
+    <div className={`admin-layout${sidebarOpen ? "" : " sidebar-hidden"}`}>
+      <AdminSidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
 
       <main className="admin-main">
-        <AdminNavbar />
+        <AdminNavbar
+          sidebarOpen={sidebarOpen}
+          onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
+        />
 
         <div className="dashboard-content">
           <Reveal as="header" className="dash-head">
+            <span className="dash-eyebrow">ROMANO &bull; ATELIER &amp; TABLE</span>
             <p className="dash-date">{greeting} · {today}</p>
             <h1>Dashboard Overview</h1>
-            <p>Here's what's happening with your restaurant today.</p>
+            <p>Here&apos;s what&apos;s happening with Romano today.</p>
           </Reveal>
 
           <div className="dashboard-cards">
